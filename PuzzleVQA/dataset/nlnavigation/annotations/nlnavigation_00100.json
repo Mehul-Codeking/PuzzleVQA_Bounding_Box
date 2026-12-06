@@ -1,0 +1,236 @@
+{
+  "puzzle_id": "nlnavigation_00100",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Garden",
+      "Hospital",
+      "Library",
+      "Market",
+      "Theatre"
+    ],
+    "edges": [
+      [
+        "Hospital",
+        "Library",
+        "east"
+      ],
+      [
+        "Hospital",
+        "Garden",
+        "south"
+      ],
+      [
+        "Library",
+        "Theatre",
+        "east"
+      ],
+      [
+        "Theatre",
+        "Market",
+        "north"
+      ]
+    ],
+    "positions": {
+      "Garden": [
+        0,
+        1
+      ],
+      "Hospital": [
+        0,
+        0
+      ],
+      "Library": [
+        1,
+        0
+      ],
+      "Market": [
+        2,
+        -1
+      ],
+      "Theatre": [
+        2,
+        0
+      ]
+    },
+    "start": "Hospital",
+    "target": "Garden",
+    "path": [
+      "Hospital",
+      "Garden"
+    ],
+    "text": "Library is east of Hospital.\nGarden is south of Hospital.\nTheatre is east of Library.\nMarket is north of Theatre.\n\nStart: Hospital\nFind the nearest Garden.",
+    "difficulty": "easy",
+    "seed": 1000099
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        40,
+        280,
+        101,
+        341
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Hospital",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Theatre",
+        "grid": [
+          2,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1000099,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

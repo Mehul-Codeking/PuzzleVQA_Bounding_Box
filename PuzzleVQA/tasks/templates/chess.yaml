@@ -1,0 +1,133 @@
+# chess question templates (8x8 board; objects: the 12 piece types).
+#
+# Five templates, one per question type:
+#   q1 existence (one object)   q2 existence (two objects)   q3 above / below
+#   q4 adjacent                 q5 location (the puzzle's notation)
+#
+# Every top-level key is a template id. `question` holds {slots}.
+#   * independent slots: each slot has its own list (no repeated values); the
+#     questions are EVERY combination, taken in the order the slots appear in the
+#     question  (e.g. color x piece -> white queen, white rook, ..., black pawn).
+#   * slots that must go together (two objects, a cell = row + column): one
+#     `combos` list; each row fills the slots in the order they appear in the question.
+# `questions` is that expansion written out.
+#
+#   options        the answer space
+#   answer_format  exact answer string(s); alternatives separated by " | "
+#                  boxes are <box> x, y, w, h </box>: pixels, (x, y) = top-left corner
+#
+# Rows/columns count from 1, top-to-bottom and left-to-right. A question whose
+# object is not on a given board is answered "No" (existence) or skipped
+# (relation/geometric/notation need the objects present exactly once).
+# "leftmost/topmost X" ties are skipped too.
+
+q1:
+  category: existence
+  level: 1
+  question: "Is there a {color} {piece} on the board?"
+  color: ["white", "black"]
+  piece: ["queen", "rook", "bishop", "knight"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> | No"
+  questions:
+    - "Is there a white queen on the board?"
+    - "Is there a white rook on the board?"
+    - "Is there a white bishop on the board?"
+    - "Is there a white knight on the board?"
+    - "Is there a black queen on the board?"
+    - "Is there a black rook on the board?"
+    - "Is there a black bishop on the board?"
+    - "Is there a black knight on the board?"
+
+q2:
+  category: existence
+  level: 2
+  question: "Is there a {piece1} and a {piece2} on the board?"
+  combos:            # each row = [piece1, piece2]
+    - ["white queen", "black queen"]
+    - ["white rook", "black rook"]
+    - ["white bishop", "black knight"]
+    - ["white knight", "black bishop"]
+    - ["white queen", "black rook"]
+    - ["white rook", "black queen"]
+    - ["white bishop", "black bishop"]
+    - ["white knight", "black knight"]
+  options: ["both", "only first", "only second", "neither"]
+  answer_format: "Yes, {first}: <box> x, y, w, h </box>, ... . {second}: <box> x, y, w, h </box>, ... . | No, only the {first} is present: <box> x, y, w, h </box>, ... . | No, only the {second} is present: <box> x, y, w, h </box>, ... . | No."
+  questions:
+    - "Is there a white queen and a black queen on the board?"
+    - "Is there a white rook and a black rook on the board?"
+    - "Is there a white bishop and a black knight on the board?"
+    - "Is there a white knight and a black bishop on the board?"
+    - "Is there a white queen and a black rook on the board?"
+    - "Is there a white rook and a black queen on the board?"
+    - "Is there a white bishop and a black bishop on the board?"
+    - "Is there a white knight and a black knight on the board?"
+
+q3:
+  category: relation
+  level: 2
+  question: "Is the {piece1} above or below the {piece2}?"
+  combos:            # each row = [piece1, piece2]
+    - ["black king", "white king"]
+    - ["white queen", "black king"]
+    - ["black queen", "white king"]
+    - ["white queen", "black queen"]
+    - ["black king", "white rook"]
+    - ["white king", "black rook"]
+    - ["black king", "white bishop"]
+    - ["white knight", "black king"]
+  options: ["Above", "Below"]
+  answer_format: "Above | Below"
+  questions:
+    - "Is the black king above or below the white king?"
+    - "Is the white queen above or below the black king?"
+    - "Is the black queen above or below the white king?"
+    - "Is the white queen above or below the black queen?"
+    - "Is the black king above or below the white rook?"
+    - "Is the white king above or below the black rook?"
+    - "Is the black king above or below the white bishop?"
+    - "Is the white knight above or below the black king?"
+
+q4:
+  category: geometric
+  level: 2
+  question: "Are the {piece1} and the {piece2} on adjacent squares?"
+  combos:            # each row = [piece1, piece2]
+    - ["white king", "black queen"]
+    - ["white king", "black rook"]
+    - ["white queen", "black king"]
+    - ["white queen", "black queen"]
+    - ["white rook", "black king"]
+    - ["white knight", "black king"]
+    - ["white bishop", "black king"]
+    - ["white queen", "black rook"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> <box> x, y, w, h </box> | No, <box> x, y, w, h </box> <box> x, y, w, h </box>"
+  questions:
+    - "Are the white king and the black queen on adjacent squares?"
+    - "Are the white king and the black rook on adjacent squares?"
+    - "Are the white queen and the black king on adjacent squares?"
+    - "Are the white queen and the black queen on adjacent squares?"
+    - "Are the white rook and the black king on adjacent squares?"
+    - "Are the white knight and the black king on adjacent squares?"
+    - "Are the white bishop and the black king on adjacent squares?"
+    - "Are the white queen and the black rook on adjacent squares?"
+
+q5:
+  category: notation
+  level: 3
+  question: "Is there a {color} {piece}? Provide its location in algebraic notation."
+  color: ["white", "black"]
+  piece: ["king", "queen", "rook", "knight"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <square e.g. g1>. <box> x, y, w, h </box> | No"
+  questions:
+    - "Is there a white king? Provide its location in algebraic notation."
+    - "Is there a white queen? Provide its location in algebraic notation."
+    - "Is there a white rook? Provide its location in algebraic notation."
+    - "Is there a white knight? Provide its location in algebraic notation."
+    - "Is there a black king? Provide its location in algebraic notation."
+    - "Is there a black queen? Provide its location in algebraic notation."
+    - "Is there a black rook? Provide its location in algebraic notation."
+    - "Is there a black knight? Provide its location in algebraic notation."

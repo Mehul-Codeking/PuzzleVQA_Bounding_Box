@@ -1,0 +1,1416 @@
+{
+  "puzzle_id": "aquarium_00384",
+  "task": "aquarium",
+  "width": 600,
+  "height": 600,
+  "state": {
+    "n": 10,
+    "regions": [
+      [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        8,
+        0,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        7,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        9,
+        9,
+        9,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        6,
+        6,
+        4,
+        9,
+        9,
+        9,
+        1,
+        1,
+        1
+      ],
+      [
+        6,
+        5,
+        5,
+        4,
+        9,
+        2,
+        2,
+        3,
+        3,
+        1
+      ],
+      [
+        6,
+        6,
+        5,
+        4,
+        9,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      [
+        5,
+        5,
+        5,
+        4,
+        9,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "solution": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "levels": {
+      "0": 1,
+      "1": 2,
+      "2": 10,
+      "3": 6,
+      "4": 5,
+      "5": 9,
+      "6": 4,
+      "7": 0,
+      "8": 2,
+      "9": 9
+    },
+    "row_counts": [
+      4,
+      6,
+      10,
+      9,
+      4,
+      7,
+      5,
+      6,
+      5,
+      7
+    ],
+    "col_counts": [
+      6,
+      6,
+      4,
+      6,
+      2,
+      3,
+      6,
+      10,
+      10,
+      10
+    ],
+    "givens": [
+      {
+        "cell": [
+          0,
+          6
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          2,
+          8
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          3,
+          8
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          4,
+          5
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          4,
+          9
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          5,
+          6
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          6,
+          8
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          7,
+          2
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          7,
+          9
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          8,
+          4
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          9,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          9,
+          4
+        ],
+        "value": 0
+      }
+    ],
+    "reveal_frac": 0.18,
+    "difficulty": "hard",
+    "seed": 1200049
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        53,
+        103,
+        348,
+        248
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "region_id": 0,
+        "n_cells": 11
+      },
+      "area_px": 22618
+    },
+    {
+      "id": "o2",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        403,
+        153,
+        548,
+        398
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "region_id": 1,
+        "n_cells": 13
+      },
+      "area_px": 24114
+    },
+    {
+      "id": "o3",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        203,
+        353,
+        398,
+        548
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "region_id": 2,
+        "n_cells": 8
+      },
+      "area_px": 17561
+    },
+    {
+      "id": "o4",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        353,
+        353,
+        548,
+        548
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "region_id": 3,
+        "n_cells": 13
+      },
+      "area_px": 25963
+    },
+    {
+      "id": "o5",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        103,
+        253,
+        248,
+        498
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "region_id": 4,
+        "n_cells": 7
+      },
+      "area_px": 15160
+    },
+    {
+      "id": "o6",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        53,
+        353,
+        198,
+        548
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "region_id": 5,
+        "n_cells": 9
+      },
+      "area_px": 18113
+    },
+    {
+      "id": "o7",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        53,
+        203,
+        198,
+        448
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "region_id": 6,
+        "n_cells": 8
+      },
+      "area_px": 11913
+    },
+    {
+      "id": "o8",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        303,
+        53,
+        548,
+        248
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "region_id": 7,
+        "n_cells": 11
+      },
+      "area_px": 22814
+    },
+    {
+      "id": "o9",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        53,
+        53,
+        348,
+        198
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "region_id": 8,
+        "n_cells": 11
+      },
+      "area_px": 24372
+    },
+    {
+      "id": "o10",
+      "class_id": 5,
+      "class_name": "region",
+      "bbox": [
+        253,
+        253,
+        398,
+        498
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "region_id": 9,
+        "n_cells": 9
+      },
+      "area_px": 19772
+    },
+    {
+      "id": "o11",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        66,
+        33,
+        84
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "axis": "row",
+        "index": 0,
+        "value": 4
+      },
+      "area_px": 143
+    },
+    {
+      "id": "o12",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        116,
+        32,
+        134
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "axis": "row",
+        "index": 1,
+        "value": 6
+      },
+      "area_px": 159
+    },
+    {
+      "id": "o13",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        11,
+        166,
+        41,
+        184
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "axis": "row",
+        "index": 2,
+        "value": 10
+      },
+      "area_px": 275
+    },
+    {
+      "id": "o14",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        216,
+        32,
+        234
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "axis": "row",
+        "index": 3,
+        "value": 9
+      },
+      "area_px": 168
+    },
+    {
+      "id": "o15",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        266,
+        33,
+        284
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "axis": "row",
+        "index": 4,
+        "value": 4
+      },
+      "area_px": 143
+    },
+    {
+      "id": "o16",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        316,
+        32,
+        334
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "axis": "row",
+        "index": 5,
+        "value": 7
+      },
+      "area_px": 113
+    },
+    {
+      "id": "o17",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        19,
+        366,
+        32,
+        384
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "axis": "row",
+        "index": 6,
+        "value": 5
+      },
+      "area_px": 148
+    },
+    {
+      "id": "o18",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        416,
+        32,
+        434
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "axis": "row",
+        "index": 7,
+        "value": 6
+      },
+      "area_px": 159
+    },
+    {
+      "id": "o19",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        19,
+        466,
+        32,
+        484
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "axis": "row",
+        "index": 8,
+        "value": 5
+      },
+      "area_px": 148
+    },
+    {
+      "id": "o20",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        18,
+        516,
+        32,
+        534
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "axis": "row",
+        "index": 9,
+        "value": 7
+      },
+      "area_px": 113
+    },
+    {
+      "id": "o21",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        68,
+        16,
+        82,
+        34
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "axis": "col",
+        "index": 0,
+        "value": 6
+      },
+      "area_px": 159
+    },
+    {
+      "id": "o22",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        118,
+        16,
+        132,
+        34
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "axis": "col",
+        "index": 1,
+        "value": 6
+      },
+      "area_px": 159
+    },
+    {
+      "id": "o23",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        168,
+        16,
+        183,
+        34
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "axis": "col",
+        "index": 2,
+        "value": 4
+      },
+      "area_px": 143
+    },
+    {
+      "id": "o24",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        218,
+        16,
+        232,
+        34
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "axis": "col",
+        "index": 3,
+        "value": 6
+      },
+      "area_px": 159
+    },
+    {
+      "id": "o25",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        269,
+        16,
+        282,
+        34
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "axis": "col",
+        "index": 4,
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o26",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        318,
+        16,
+        332,
+        34
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "axis": "col",
+        "index": 5,
+        "value": 3
+      },
+      "area_px": 140
+    },
+    {
+      "id": "o27",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        368,
+        16,
+        382,
+        34
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "axis": "col",
+        "index": 6,
+        "value": 6
+      },
+      "area_px": 159
+    },
+    {
+      "id": "o28",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        411,
+        16,
+        441,
+        34
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "axis": "col",
+        "index": 7,
+        "value": 10
+      },
+      "area_px": 275
+    },
+    {
+      "id": "o29",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        461,
+        16,
+        491,
+        34
+      ],
+      "instance_id": 29,
+      "attrs": {
+        "axis": "col",
+        "index": 8,
+        "value": 10
+      },
+      "area_px": 275
+    },
+    {
+      "id": "o30",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        511,
+        16,
+        541,
+        34
+      ],
+      "instance_id": 30,
+      "attrs": {
+        "axis": "col",
+        "index": 9,
+        "value": 10
+      },
+      "area_px": 275
+    },
+    {
+      "id": "o31",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        354,
+        54,
+        397,
+        97
+      ],
+      "instance_id": 31,
+      "attrs": {
+        "cell": [
+          0,
+          6
+        ],
+        "value": 1,
+        "region_id": 7
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o32",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        166,
+        123,
+        185,
+        128
+      ],
+      "instance_id": 32,
+      "attrs": {
+        "cell": [
+          1,
+          2
+        ],
+        "value": 0,
+        "region_id": 8
+      },
+      "area_px": 95
+    },
+    {
+      "id": "o33",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        254,
+        154,
+        297,
+        197
+      ],
+      "instance_id": 33,
+      "attrs": {
+        "cell": [
+          2,
+          4
+        ],
+        "value": 1,
+        "region_id": 0
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o34",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        454,
+        154,
+        497,
+        197
+      ],
+      "instance_id": 34,
+      "attrs": {
+        "cell": [
+          2,
+          8
+        ],
+        "value": 1,
+        "region_id": 1
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o35",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        454,
+        204,
+        497,
+        247
+      ],
+      "instance_id": 35,
+      "attrs": {
+        "cell": [
+          3,
+          8
+        ],
+        "value": 1,
+        "region_id": 1
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o36",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        54,
+        254,
+        97,
+        297
+      ],
+      "instance_id": 36,
+      "attrs": {
+        "cell": [
+          4,
+          0
+        ],
+        "value": 1,
+        "region_id": 6
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o37",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        116,
+        273,
+        135,
+        278
+      ],
+      "instance_id": 37,
+      "attrs": {
+        "cell": [
+          4,
+          1
+        ],
+        "value": 0,
+        "region_id": 4
+      },
+      "area_px": 95
+    },
+    {
+      "id": "o38",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        316,
+        273,
+        335,
+        278
+      ],
+      "instance_id": 38,
+      "attrs": {
+        "cell": [
+          4,
+          5
+        ],
+        "value": 0,
+        "region_id": 9
+      },
+      "area_px": 95
+    },
+    {
+      "id": "o39",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        504,
+        254,
+        547,
+        297
+      ],
+      "instance_id": 39,
+      "attrs": {
+        "cell": [
+          4,
+          9
+        ],
+        "value": 1,
+        "region_id": 1
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o40",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        54,
+        304,
+        97,
+        347
+      ],
+      "instance_id": 40,
+      "attrs": {
+        "cell": [
+          5,
+          0
+        ],
+        "value": 1,
+        "region_id": 6
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o41",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        104,
+        304,
+        147,
+        347
+      ],
+      "instance_id": 41,
+      "attrs": {
+        "cell": [
+          5,
+          1
+        ],
+        "value": 1,
+        "region_id": 6
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o42",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        366,
+        323,
+        385,
+        328
+      ],
+      "instance_id": 42,
+      "attrs": {
+        "cell": [
+          5,
+          6
+        ],
+        "value": 0,
+        "region_id": 9
+      },
+      "area_px": 95
+    },
+    {
+      "id": "o43",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        454,
+        354,
+        497,
+        397
+      ],
+      "instance_id": 43,
+      "attrs": {
+        "cell": [
+          6,
+          8
+        ],
+        "value": 1,
+        "region_id": 3
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o44",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        166,
+        423,
+        185,
+        428
+      ],
+      "instance_id": 44,
+      "attrs": {
+        "cell": [
+          7,
+          2
+        ],
+        "value": 0,
+        "region_id": 5
+      },
+      "area_px": 95
+    },
+    {
+      "id": "o45",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        504,
+        404,
+        547,
+        447
+      ],
+      "instance_id": 45,
+      "attrs": {
+        "cell": [
+          7,
+          9
+        ],
+        "value": 1,
+        "region_id": 3
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o46",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        266,
+        473,
+        285,
+        478
+      ],
+      "instance_id": 46,
+      "attrs": {
+        "cell": [
+          8,
+          4
+        ],
+        "value": 0,
+        "region_id": 9
+      },
+      "area_px": 95
+    },
+    {
+      "id": "o47",
+      "class_id": 6,
+      "class_name": "water_cell",
+      "bbox": [
+        54,
+        504,
+        97,
+        547
+      ],
+      "instance_id": 47,
+      "attrs": {
+        "cell": [
+          9,
+          0
+        ],
+        "value": 1,
+        "region_id": 5
+      },
+      "area_px": 1849
+    },
+    {
+      "id": "o48",
+      "class_id": 7,
+      "class_name": "dry_cell",
+      "bbox": [
+        266,
+        523,
+        285,
+        528
+      ],
+      "instance_id": 48,
+      "attrs": {
+        "cell": [
+          9,
+          4
+        ],
+        "value": 0,
+        "region_id": 2
+      },
+      "area_px": 95
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "cell",
+      "is_thing": false,
+      "color": [
+        225,
+        240,
+        250
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        170,
+        190,
+        205
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "region_border",
+      "is_thing": false,
+      "color": [
+        20,
+        40,
+        70
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "clue_digit",
+      "is_thing": true,
+      "color": [
+        200,
+        40,
+        40
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "region",
+      "is_thing": true,
+      "color": [
+        60,
+        150,
+        220
+      ]
+    },
+    {
+      "class_id": 6,
+      "name": "water_cell",
+      "is_thing": true,
+      "color": [
+        20,
+        110,
+        200
+      ]
+    },
+    {
+      "class_id": 7,
+      "name": "dry_cell",
+      "is_thing": true,
+      "color": [
+        140,
+        140,
+        150
+      ]
+    }
+  ],
+  "seed": 1200049,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

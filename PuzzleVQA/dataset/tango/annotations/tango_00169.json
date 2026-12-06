@@ -1,0 +1,985 @@
+{
+  "puzzle_id": "tango_00169",
+  "task": "tango",
+  "width": 432,
+  "height": 432,
+  "state": {
+    "n": 6,
+    "solution": [
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    ],
+    "edges": [
+      {
+        "cells": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "v"
+      },
+      {
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "h"
+      },
+      {
+        "cells": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "v"
+      },
+      {
+        "cells": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "h"
+      },
+      {
+        "cells": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "kind": "eq",
+        "orientation": "h"
+      },
+      {
+        "cells": [
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "kind": "eq",
+        "orientation": "v"
+      }
+    ],
+    "givens": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          0,
+          4
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          1,
+          5
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          2,
+          2
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          2,
+          5
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          3,
+          4
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          3,
+          5
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          4,
+          5
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "value": 1
+      }
+    ],
+    "reveal_frac": 0.6,
+    "n_edges": 6,
+    "difficulty": "medium",
+    "seed": 1100001
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        64,
+        64,
+        99,
+        99
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "cell": [
+          0,
+          0
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o2",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        173,
+        65,
+        201,
+        98
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "cell": [
+          0,
+          2
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        280,
+        64,
+        315,
+        99
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "cell": [
+          0,
+          4
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o4",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        335,
+        65,
+        363,
+        98
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "cell": [
+          0,
+          5
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        64,
+        118,
+        99,
+        151
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "cell": [
+          1,
+          0
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 515
+    },
+    {
+      "id": "o6",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        118,
+        118,
+        151,
+        153
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "cell": [
+          1,
+          1
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 515
+    },
+    {
+      "id": "o7",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        226,
+        118,
+        261,
+        153
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          1,
+          3
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o8",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        335,
+        119,
+        363,
+        152
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cell": [
+          1,
+          5
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o9",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        65,
+        173,
+        93,
+        206
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "cell": [
+          2,
+          0
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o10",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        119,
+        173,
+        147,
+        206
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "cell": [
+          2,
+          1
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o11",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        172,
+        173,
+        207,
+        207
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "cell": [
+          2,
+          2
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 520
+    },
+    {
+      "id": "o12",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        334,
+        172,
+        369,
+        207
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "cell": [
+          2,
+          5
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o13",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        64,
+        226,
+        99,
+        261
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "cell": [
+          3,
+          0
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o14",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        173,
+        227,
+        201,
+        260
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "cell": [
+          3,
+          2
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o15",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        281,
+        226,
+        315,
+        261
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "cell": [
+          3,
+          4
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 520
+    },
+    {
+      "id": "o16",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        335,
+        227,
+        363,
+        260
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "cell": [
+          3,
+          5
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o17",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        119,
+        281,
+        147,
+        314
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "cell": [
+          4,
+          1
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o18",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        281,
+        281,
+        309,
+        314
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "cell": [
+          4,
+          4
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o19",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        334,
+        280,
+        369,
+        315
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "cell": [
+          4,
+          5
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o20",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        65,
+        335,
+        93,
+        368
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "cell": [
+          5,
+          0
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o21",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        119,
+        335,
+        147,
+        368
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "cell": [
+          5,
+          1
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o22",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        172,
+        334,
+        207,
+        369
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "cell": [
+          5,
+          2
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o23",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        74,
+        157,
+        89,
+        171
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "cells": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "orientation": "v",
+        "kind": "neq"
+      },
+      "area_px": 126
+    },
+    {
+      "id": "o24",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        155,
+        130,
+        170,
+        144
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "orientation": "h",
+        "kind": "neq"
+      },
+      "area_px": 126
+    },
+    {
+      "id": "o25",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        182,
+        157,
+        197,
+        171
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "cells": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "orientation": "v",
+        "kind": "neq"
+      },
+      "area_px": 126
+    },
+    {
+      "id": "o26",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        263,
+        238,
+        278,
+        252
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "cells": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "orientation": "h",
+        "kind": "neq"
+      },
+      "area_px": 126
+    },
+    {
+      "id": "o27",
+      "class_id": 5,
+      "class_name": "eq_sign",
+      "bbox": [
+        100,
+        293,
+        116,
+        302
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "cells": [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "orientation": "h",
+        "kind": "eq"
+      },
+      "area_px": 96
+    },
+    {
+      "id": "o28",
+      "class_id": 5,
+      "class_name": "eq_sign",
+      "bbox": [
+        235,
+        320,
+        251,
+        329
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "cells": [
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "orientation": "v",
+        "kind": "eq"
+      },
+      "area_px": 96
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "cell",
+      "is_thing": false,
+      "color": [
+        252,
+        248,
+        238
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        120,
+        110,
+        95
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "sun",
+      "is_thing": true,
+      "color": [
+        240,
+        170,
+        20
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "moon",
+      "is_thing": true,
+      "color": [
+        70,
+        90,
+        170
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "eq_sign",
+      "is_thing": true,
+      "color": [
+        40,
+        140,
+        90
+      ]
+    },
+    {
+      "class_id": 6,
+      "name": "neq_sign",
+      "is_thing": true,
+      "color": [
+        190,
+        50,
+        60
+      ]
+    }
+  ],
+  "seed": 1100001,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

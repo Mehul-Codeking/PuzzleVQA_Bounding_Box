@@ -1,0 +1,1338 @@
+{
+  "puzzle_id": "maze_00181",
+  "task": "maze",
+  "width": 740,
+  "height": 548,
+  "state": {
+    "cols": 11,
+    "rows": 8,
+    "cell": [
+      [
+        4,
+        6,
+        10,
+        10,
+        12,
+        6,
+        10,
+        10,
+        14,
+        10,
+        8
+      ],
+      [
+        5,
+        1,
+        6,
+        12,
+        3,
+        11,
+        14,
+        8,
+        3,
+        10,
+        12
+      ],
+      [
+        3,
+        12,
+        5,
+        3,
+        10,
+        12,
+        5,
+        6,
+        10,
+        12,
+        5
+      ],
+      [
+        4,
+        3,
+        9,
+        2,
+        12,
+        5,
+        1,
+        5,
+        6,
+        9,
+        5
+      ],
+      [
+        3,
+        14,
+        10,
+        10,
+        9,
+        3,
+        10,
+        9,
+        5,
+        6,
+        13
+      ],
+      [
+        6,
+        9,
+        6,
+        10,
+        14,
+        10,
+        10,
+        12,
+        5,
+        1,
+        5
+      ],
+      [
+        5,
+        6,
+        9,
+        4,
+        3,
+        12,
+        2,
+        9,
+        3,
+        12,
+        5
+      ],
+      [
+        3,
+        11,
+        10,
+        11,
+        8,
+        3,
+        10,
+        10,
+        10,
+        11,
+        9
+      ]
+    ],
+    "start": [
+      0,
+      0
+    ],
+    "goal": [
+      10,
+      7
+    ],
+    "bombs": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "path": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        10,
+        7
+      ]
+    ],
+    "difficulty": "medium",
+    "seed": 1100013
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        34,
+        18,
+        706,
+        34
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "boundary_row": 0,
+        "col_start": 0,
+        "col_end": 10,
+        "length_cells": 11
+      },
+      "area_px": 10120
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        146,
+        74,
+        274,
+        90
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "boundary_row": 1,
+        "col_start": 2,
+        "col_end": 3,
+        "length_cells": 2
+      },
+      "area_px": 1920
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        402,
+        74,
+        530,
+        90
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "boundary_row": 1,
+        "col_start": 6,
+        "col_end": 7,
+        "length_cells": 2
+      },
+      "area_px": 1984
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        594,
+        74,
+        706,
+        90
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "boundary_row": 1,
+        "col_start": 9,
+        "col_end": 10,
+        "length_cells": 2
+      },
+      "area_px": 1792
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        82,
+        138,
+        138,
+        154
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "boundary_row": 2,
+        "col_start": 1,
+        "col_end": 1,
+        "length_cells": 1
+      },
+      "area_px": 832
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        274,
+        138,
+        402,
+        154
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "boundary_row": 2,
+        "col_start": 4,
+        "col_end": 5,
+        "length_cells": 2
+      },
+      "area_px": 1920
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        466,
+        138,
+        658,
+        154
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "boundary_row": 2,
+        "col_start": 7,
+        "col_end": 9,
+        "length_cells": 3
+      },
+      "area_px": 2816
+    },
+    {
+      "id": "o8",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        34,
+        202,
+        82,
+        218
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "boundary_row": 3,
+        "col_start": 0,
+        "col_end": 0,
+        "length_cells": 1
+      },
+      "area_px": 704
+    },
+    {
+      "id": "o9",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        218,
+        202,
+        338,
+        218
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "boundary_row": 3,
+        "col_start": 3,
+        "col_end": 4,
+        "length_cells": 2
+      },
+      "area_px": 1856
+    },
+    {
+      "id": "o10",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        530,
+        202,
+        594,
+        218
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "boundary_row": 3,
+        "col_start": 8,
+        "col_end": 8,
+        "length_cells": 1
+      },
+      "area_px": 960
+    },
+    {
+      "id": "o11",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        82,
+        266,
+        274,
+        282
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "boundary_row": 4,
+        "col_start": 1,
+        "col_end": 3,
+        "length_cells": 3
+      },
+      "area_px": 2880
+    },
+    {
+      "id": "o12",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        402,
+        266,
+        466,
+        282
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "boundary_row": 4,
+        "col_start": 6,
+        "col_end": 6,
+        "length_cells": 1
+      },
+      "area_px": 896
+    },
+    {
+      "id": "o13",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        594,
+        266,
+        658,
+        282
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "boundary_row": 4,
+        "col_start": 9,
+        "col_end": 9,
+        "length_cells": 1
+      },
+      "area_px": 896
+    },
+    {
+      "id": "o14",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        34,
+        330,
+        82,
+        346
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "boundary_row": 5,
+        "col_start": 0,
+        "col_end": 0,
+        "length_cells": 1
+      },
+      "area_px": 768
+    },
+    {
+      "id": "o15",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        146,
+        330,
+        522,
+        346
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "boundary_row": 5,
+        "col_start": 2,
+        "col_end": 7,
+        "length_cells": 6
+      },
+      "area_px": 5824
+    },
+    {
+      "id": "o16",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        82,
+        394,
+        146,
+        410
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "boundary_row": 6,
+        "col_start": 1,
+        "col_end": 1,
+        "length_cells": 1
+      },
+      "area_px": 896
+    },
+    {
+      "id": "o17",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        210,
+        394,
+        274,
+        410
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "boundary_row": 6,
+        "col_start": 3,
+        "col_end": 3,
+        "length_cells": 1
+      },
+      "area_px": 896
+    },
+    {
+      "id": "o18",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        338,
+        394,
+        466,
+        410
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "boundary_row": 6,
+        "col_start": 5,
+        "col_end": 6,
+        "length_cells": 2
+      },
+      "area_px": 1920
+    },
+    {
+      "id": "o19",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        594,
+        394,
+        650,
+        410
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "boundary_row": 6,
+        "col_start": 9,
+        "col_end": 9,
+        "length_cells": 1
+      },
+      "area_px": 832
+    },
+    {
+      "id": "o20",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        146,
+        458,
+        210,
+        474
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "boundary_row": 7,
+        "col_start": 2,
+        "col_end": 2,
+        "length_cells": 1
+      },
+      "area_px": 960
+    },
+    {
+      "id": "o21",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        274,
+        458,
+        338,
+        474
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "boundary_row": 7,
+        "col_start": 4,
+        "col_end": 4,
+        "length_cells": 1
+      },
+      "area_px": 896
+    },
+    {
+      "id": "o22",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        402,
+        458,
+        594,
+        474
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "boundary_row": 7,
+        "col_start": 6,
+        "col_end": 8,
+        "length_cells": 3
+      },
+      "area_px": 2880
+    },
+    {
+      "id": "o23",
+      "class_id": 2,
+      "class_name": "wall_horizontal",
+      "bbox": [
+        34,
+        514,
+        706,
+        530
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "boundary_row": 8,
+        "col_start": 0,
+        "col_end": 10,
+        "length_cells": 11
+      },
+      "area_px": 10299
+    },
+    {
+      "id": "o24",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        18,
+        18,
+        34,
+        530
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "boundary_col": 0,
+        "row_start": 0,
+        "row_end": 7,
+        "length_cells": 8
+      },
+      "area_px": 8084
+    },
+    {
+      "id": "o25",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        74,
+        18,
+        90,
+        146
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "boundary_col": 1,
+        "row_start": 0,
+        "row_end": 1,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o26",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        74,
+        210,
+        90,
+        274
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "boundary_col": 1,
+        "row_start": 3,
+        "row_end": 3,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o27",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        74,
+        402,
+        90,
+        466
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "boundary_col": 1,
+        "row_start": 6,
+        "row_end": 6,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o28",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        138,
+        82,
+        154,
+        210
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "boundary_col": 2,
+        "row_start": 1,
+        "row_end": 2,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o29",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        138,
+        338,
+        154,
+        402
+      ],
+      "instance_id": 29,
+      "attrs": {
+        "boundary_col": 2,
+        "row_start": 5,
+        "row_end": 5,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o30",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        202,
+        146,
+        218,
+        274
+      ],
+      "instance_id": 30,
+      "attrs": {
+        "boundary_col": 3,
+        "row_start": 2,
+        "row_end": 3,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o31",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        202,
+        402,
+        218,
+        466
+      ],
+      "instance_id": 31,
+      "attrs": {
+        "boundary_col": 3,
+        "row_start": 6,
+        "row_end": 6,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o32",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        266,
+        82,
+        282,
+        146
+      ],
+      "instance_id": 32,
+      "attrs": {
+        "boundary_col": 4,
+        "row_start": 1,
+        "row_end": 1,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o33",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        266,
+        402,
+        282,
+        466
+      ],
+      "instance_id": 33,
+      "attrs": {
+        "boundary_col": 4,
+        "row_start": 6,
+        "row_end": 6,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o34",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        330,
+        18,
+        346,
+        82
+      ],
+      "instance_id": 34,
+      "attrs": {
+        "boundary_col": 5,
+        "row_start": 0,
+        "row_end": 0,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o35",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        330,
+        210,
+        346,
+        338
+      ],
+      "instance_id": 35,
+      "attrs": {
+        "boundary_col": 5,
+        "row_start": 3,
+        "row_end": 4,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o36",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        330,
+        466,
+        346,
+        530
+      ],
+      "instance_id": 36,
+      "attrs": {
+        "boundary_col": 5,
+        "row_start": 7,
+        "row_end": 7,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o37",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        394,
+        146,
+        410,
+        274
+      ],
+      "instance_id": 37,
+      "attrs": {
+        "boundary_col": 6,
+        "row_start": 2,
+        "row_end": 3,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o38",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        394,
+        402,
+        410,
+        466
+      ],
+      "instance_id": 38,
+      "attrs": {
+        "boundary_col": 6,
+        "row_start": 6,
+        "row_end": 6,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o39",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        458,
+        146,
+        474,
+        274
+      ],
+      "instance_id": 39,
+      "attrs": {
+        "boundary_col": 7,
+        "row_start": 2,
+        "row_end": 3,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o40",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        522,
+        82,
+        538,
+        146
+      ],
+      "instance_id": 40,
+      "attrs": {
+        "boundary_col": 8,
+        "row_start": 1,
+        "row_end": 1,
+        "length_cells": 1
+      },
+      "area_px": 1024
+    },
+    {
+      "id": "o41",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        522,
+        210,
+        538,
+        466
+      ],
+      "instance_id": 41,
+      "attrs": {
+        "boundary_col": 8,
+        "row_start": 3,
+        "row_end": 6,
+        "length_cells": 4
+      },
+      "area_px": 4096
+    },
+    {
+      "id": "o42",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        586,
+        274,
+        602,
+        402
+      ],
+      "instance_id": 42,
+      "attrs": {
+        "boundary_col": 9,
+        "row_start": 4,
+        "row_end": 5,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o43",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        650,
+        146,
+        666,
+        274
+      ],
+      "instance_id": 43,
+      "attrs": {
+        "boundary_col": 10,
+        "row_start": 2,
+        "row_end": 3,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o44",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        650,
+        338,
+        666,
+        466
+      ],
+      "instance_id": 44,
+      "attrs": {
+        "boundary_col": 10,
+        "row_start": 5,
+        "row_end": 6,
+        "length_cells": 2
+      },
+      "area_px": 2048
+    },
+    {
+      "id": "o45",
+      "class_id": 3,
+      "class_name": "wall_vertical",
+      "bbox": [
+        706,
+        18,
+        722,
+        530
+      ],
+      "instance_id": 45,
+      "attrs": {
+        "boundary_col": 11,
+        "row_start": 0,
+        "row_end": 7,
+        "length_cells": 8
+      },
+      "area_px": 7992
+    },
+    {
+      "id": "o46",
+      "class_id": 4,
+      "class_name": "start",
+      "bbox": [
+        28,
+        28,
+        73,
+        73
+      ],
+      "instance_id": 46,
+      "attrs": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "area_px": 1517
+    },
+    {
+      "id": "o47",
+      "class_id": 5,
+      "class_name": "goal",
+      "bbox": [
+        666,
+        474,
+        715,
+        523
+      ],
+      "instance_id": 47,
+      "attrs": {
+        "cell": [
+          10,
+          7
+        ]
+      },
+      "area_px": 904
+    },
+    {
+      "id": "o48",
+      "class_id": 6,
+      "class_name": "bomb",
+      "bbox": [
+        96,
+        96,
+        133,
+        133
+      ],
+      "instance_id": 48,
+      "attrs": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "area_px": 1009
+    },
+    {
+      "id": "o49",
+      "class_id": 6,
+      "class_name": "bomb",
+      "bbox": [
+        224,
+        224,
+        261,
+        261
+      ],
+      "instance_id": 49,
+      "attrs": {
+        "cell": [
+          3,
+          3
+        ]
+      },
+      "area_px": 1009
+    },
+    {
+      "id": "o50",
+      "class_id": 6,
+      "class_name": "bomb",
+      "bbox": [
+        288,
+        352,
+        325,
+        389
+      ],
+      "instance_id": 50,
+      "attrs": {
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "area_px": 1009
+    },
+    {
+      "id": "o51",
+      "class_id": 6,
+      "class_name": "bomb",
+      "bbox": [
+        352,
+        416,
+        389,
+        453
+      ],
+      "instance_id": 51,
+      "attrs": {
+        "cell": [
+          5,
+          6
+        ]
+      },
+      "area_px": 1009
+    },
+    {
+      "id": "o52",
+      "class_id": 6,
+      "class_name": "bomb",
+      "bbox": [
+        480,
+        32,
+        517,
+        69
+      ],
+      "instance_id": 52,
+      "attrs": {
+        "cell": [
+          7,
+          0
+        ]
+      },
+      "area_px": 1009
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "border",
+      "is_thing": false,
+      "color": [
+        98,
+        0,
+        173
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "corridor",
+      "is_thing": false,
+      "color": [
+        60,
+        40,
+        120
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "wall_horizontal",
+      "is_thing": true,
+      "color": [
+        255,
+        210,
+        60
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "wall_vertical",
+      "is_thing": true,
+      "color": [
+        60,
+        200,
+        255
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "start",
+      "is_thing": true,
+      "color": [
+        0,
+        255,
+        120
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "goal",
+      "is_thing": true,
+      "color": [
+        0,
+        200,
+        255
+      ]
+    },
+    {
+      "class_id": 6,
+      "name": "bomb",
+      "is_thing": true,
+      "color": [
+        255,
+        70,
+        70
+      ]
+    },
+    {
+      "class_id": 7,
+      "name": "stray_mark",
+      "is_thing": false,
+      "color": [
+        200,
+        200,
+        200
+      ]
+    }
+  ],
+  "seed": 1100013,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

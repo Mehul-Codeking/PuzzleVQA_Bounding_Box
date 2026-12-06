@@ -1,0 +1,328 @@
+{
+  "puzzle_id": "nlnavigation_00270",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 500,
+  "state": {
+    "landmarks": [
+      "Bank",
+      "Cafe",
+      "Garden",
+      "Hospital",
+      "Library",
+      "Market",
+      "Museum",
+      "Stadium"
+    ],
+    "edges": [
+      [
+        "Library",
+        "Hospital",
+        "west"
+      ],
+      [
+        "Hospital",
+        "Cafe",
+        "north"
+      ],
+      [
+        "Cafe",
+        "Museum",
+        "west"
+      ],
+      [
+        "Hospital",
+        "Market",
+        "south"
+      ],
+      [
+        "Market",
+        "Stadium",
+        "east"
+      ],
+      [
+        "Market",
+        "Garden",
+        "south"
+      ],
+      [
+        "Garden",
+        "Bank",
+        "east"
+      ]
+    ],
+    "positions": {
+      "Bank": [
+        0,
+        2
+      ],
+      "Cafe": [
+        -1,
+        -1
+      ],
+      "Garden": [
+        -1,
+        2
+      ],
+      "Hospital": [
+        -1,
+        0
+      ],
+      "Library": [
+        0,
+        0
+      ],
+      "Market": [
+        -1,
+        1
+      ],
+      "Museum": [
+        -2,
+        -1
+      ],
+      "Stadium": [
+        0,
+        1
+      ]
+    },
+    "start": "Library",
+    "target": "Stadium",
+    "path": [
+      "Library",
+      "Hospital",
+      "Market",
+      "Stadium"
+    ],
+    "text": "Hospital is west of Library.\nCafe is north of Hospital.\nMuseum is west of Cafe.\nMarket is south of Hospital.\nStadium is east of Market.\nGarden is south of Market.\nBank is east of Garden.\n\nStart: Library\nFind the nearest Stadium.",
+    "difficulty": "medium",
+    "seed": 1100102
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        400,
+        341,
+        461
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          0,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Cafe",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        400,
+        221,
+        461
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          -1,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Hospital",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          -1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        40,
+        101,
+        101
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          -2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "Stadium",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1100102,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

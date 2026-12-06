@@ -1,0 +1,206 @@
+\section{The eleven puzzles}
+\label{sec:puzzles}
+
+\subsection{What each generator produces}
+
+\begin{longtable}{@{}p{2.5cm}p{5.4cm}p{6.6cm}@{}}
+\toprule
+\textbf{Puzzle} & \textbf{Rule} & \textbf{Generator output (state keys)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Puzzle} & \textbf{Rule} & \textbf{Generator output (state keys)} \\
+\midrule
+\endhead
+chess & a forced mate-in-3 from a real game & \code{fen}, \code{pieces},
+  \code{full\_solution}, \code{solver\_moves}, \code{lichess\_id},
+  \code{rating}, \code{pool\_index} \\
+\addlinespace
+sudoku & each number once per row, column and box &
+  \code{puzzle} (givens), \code{solution}, \code{n},
+  \code{box\_rows}, \code{box\_cols} \\
+\addlinespace
+minesweeper & each revealed number counts mines in its eight neighbours &
+  \code{visible}, \code{counts}, \code{mines}, \code{glyphs}, \code{w}, \code{h} \\
+\addlinespace
+maze & reach the goal avoiding bombs, through open walls &
+  \code{cell} (wall bitmask), \code{start}, \code{goal}, \code{bombs},
+  \code{path}, \code{rows}, \code{cols} \\
+\addlinespace
+nl-navigation & travel between landmarks along drawn lines &
+  \code{landmarks}, \code{edges}, \code{positions}, \code{start},
+  \code{target}, \code{path} \\
+\addlinespace
+nonogram & clue numbers give the lengths of filled runs &
+  \code{row\_clues}, \code{col\_clues}, \code{solution}, \code{givens} \\
+\addlinespace
+skyscraper & edge clues count visible buildings along a line &
+  \code{clues} (top/bottom/left/right), \code{solution}, \code{givens} \\
+\addlinespace
+aquarium & water settles to the bottom within each region &
+  \code{regions}, \code{levels}, \code{solution},
+  \code{row\_counts}, \code{col\_counts}, \code{givens} \\
+\addlinespace
+star battle & one star per row, column and region; none touching &
+  \code{regions}, \code{solution\_stars}, \code{givens} \\
+\addlinespace
+trees \& tents & each tree paired to one adjacent tent; none touching &
+  \code{trees}, \code{solution\_tents}, \code{pairs},
+  \code{row\_counts}, \code{col\_counts}, \code{givens} \\
+\addlinespace
+tango & 3 suns / 3 moons per line; \code{=} and \code{x} edge signs &
+  \code{solution}, \code{edges}, \code{givens}, \code{n\_edges} \\
+\bottomrule
+\caption{What each generator emits. Every state carries the \emph{full}
+solution, but only the \code{givens} subset is ever drawn --- see
+Section~\ref{sec:threelayer}.}
+\label{tab:generators}
+\end{longtable}
+
+\subsection{Difficulty: grid size and reveal fraction}
+
+Difficulty varies two things at once for most puzzles: the board gets larger,
+and the fraction of the solution shown as given state changes. Table
+\ref{tab:difficulty} lists both.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Grid size}} & \multicolumn{3}{c}{\textbf{reveal\_frac}} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Puzzle} & easy & medium & hard & easy & medium & hard & \textbf{Other} \\
+\midrule
+chess          & $8\times8$ & $8\times8$ & $8\times8$ & --- & --- & --- & by Elo band \\
+sudoku         & $9\times9$ & $9\times9$ & $9\times9$ & --- & --- & --- & own givens logic \\
+minesweeper    & $6\times6$ & $9\times9$ & $12\times12$ & 0.55 & 0.45 & 0.35 & mine\_frac 0.12/0.15/0.20 \\
+maze           & $6\times8$ & $8\times11$ & $11\times15$ & --- & --- & --- & 3 / 5 / 8 bombs \\
+nl-navigation  & graph & graph & graph & --- & --- & --- & node count \\
+nonogram       & 5 & 8 & 12 & 0.30 & 0.38 & 0.50 & \\
+skyscraper     & 5 & 6 & 8 & 0.35 & 0.50 & 0.70 & \\
+aquarium       & 5 & 8 & 10 & 0.35 & 0.25 & 0.18 & 5/8/10 regions \\
+star battle    & 6 & 8 & 10 & 0.50 & 0.65 & 0.80 & 1 star per unit \\
+trees \& tents & 6 & 8 & 10 & 0.40 & 0.52 & 0.68 & 5 / 8 / 12 tents \\
+tango          & 4 & 6 & 8 & 0.45 & 0.60 & 0.75 & 4 / 6 / 8 edge signs \\
+\bottomrule
+\end{tabular}
+\caption{Difficulty parameters. Note that \code{reveal\_frac} \emph{rises} with
+difficulty for most puzzles rather than falling: a larger board needs
+proportionally more revealed to remain uniquely determined. At $n{=}8$ with a
+sparse reveal, $0\%$ of tango boards were uniquely determined; at $0.75$ it is
+$100\%$. Aquarium is the exception --- it is uniquely determined at every
+fraction, so its band stays sparse.}
+\label{tab:difficulty}
+\end{table}
+
+\subsection{The three-layer visible-state contract}
+\label{sec:threelayer}
+
+Every image contains three layers, annotated differently. This rule is what
+makes a puzzle image answerable at all.
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Constraint layer} --- clues, region borders, maze walls, tango's
+        edge signs. Annotated as \emph{things}. Independent of difficulty.
+  \item \textbf{Given-state layer} --- a revealed subset of a \emph{real}
+        solution, drawn inside the grid and annotated. This is the analogue of
+        a chess FEN: the mid-solve state the image depicts. Its size is set by
+        \code{reveal\_frac} and recorded per instance.
+  \item \textbf{Gap layer} --- the unrevealed remainder. \textbf{Never drawn,
+        never annotated}, so box geometry cannot leak the answer.
+\end{enumerate}
+
+Four puzzles --- nonogram, skyscraper, star battle and aquarium --- originally
+rendered the constraint layer over an \emph{empty} grid and had no visible state
+at all. Their renderers carried no class id for in-grid content; star battle's
+source said so outright: \emph{``Stars are the answer and are NOT drawn in the
+puzzle view.''} A question about such an image could only ever concern border
+digits or region colours. The given-state layer was added for exactly this
+reason. Passing \code{--reveal-frac 0} reproduces the original
+constraints-only variant, which remains a valid build.
+
+\begin{lstlisting}[caption={\pth{generators/reveal.py} --- the shared reveal.
+The separate RNG stream matters: drawing reveal samples from a generator's main
+\code{rng} would shift every subsequent draw and silently change the puzzles
+themselves, replacing the corpus instead of adding to it.}]
+REVEAL_SEED_OFFSET = 0x5EED
+
+def rng_for(seed: int) -> random.Random:
+    """The reveal rng for an instance seed, independent of the generator's own."""
+    return random.Random(int(seed) + REVEAL_SEED_OFFSET)
+
+def reveal_cells(cells, frac, rng):
+    pool = sorted(set(cells))
+    if not pool or frac <= 0:
+        return []
+    if frac >= 1:
+        return pool
+    k = max(1, int(round(len(pool) * frac)))
+    return [pool[i] for i in sorted(rng.sample(range(len(pool)), min(k, len(pool))))]
+\end{lstlisting}
+
+\subsection{Annotated classes per puzzle}
+
+\begin{longtable}{@{}p{2.4cm}p{12.2cm}@{}}
+\toprule
+\textbf{Puzzle} & \textbf{Thing classes} (each gets its own instance id and box) \\
+\midrule
+\endfirsthead
+chess & \code{white\_pawn} \code{white\_knight} \code{white\_bishop}
+  \code{white\_rook} \code{white\_queen} \code{white\_king} and the six black
+  equivalents (12 classes) \\
+sudoku & \code{given\_digit} \\
+minesweeper & \code{number\_glyph} \\
+maze & \code{wall\_horizontal} \code{wall\_vertical} \code{start} \code{goal}
+  \code{bomb} \\
+nl-navigation & \code{node} \code{start\_node} \code{target\_node} \\
+nonogram & \code{clue\_digit} \code{filled\_cell} \code{marked\_cell} \\
+skyscraper & \code{clue\_digit} \code{height\_digit} \\
+aquarium & \code{clue\_digit} \code{region} \code{water\_cell} \code{dry\_cell} \\
+star battle & \code{region} \code{star} \\
+trees \& tents & \code{tree} \code{clue\_digit} \code{tent} \\
+tango & \code{sun} \code{moon} \code{eq\_sign} \code{neq\_sign} \\
+\bottomrule
+\caption{Thing classes. Background, grid lines and empty cells are \emph{stuff}:
+they carry a class id but no instance id and no box.}
+\label{tab:classes}
+\end{longtable}
+
+\paragraph{One class is unlike all the others.}
+Tango's \code{eq\_sign} and \code{neq\_sign} sit on the boundary \emph{between}
+two cells rather than inside one, so their \code{attrs} name a \emph{pair}:
+
+\begin{lstlisting}[caption={A tango edge sign. Every other annotated object in
+the dataset refers to a single location; this one refers to two.}]
+{"id": "o9", "class_id": 6, "class_name": "neq_sign",
+ "bbox": [74, 157, 89, 171], "instance_id": 9,
+ "attrs": {"cells": [[1, 0], [2, 0]], "orientation": "v", "kind": "neq"},
+ "area_px": 148}
+\end{lstlisting}
+
+\subsection{Puzzle gallery}
+
+Screenshots of one clean sample per puzzle. Drop the images into
+\pth{figures/puzzles/} using the filenames below.
+
+\newcommand{\puzfig}[2]{%
+  \begin{minipage}[t]{0.32\textwidth}\centering
+    \IfFileExists{figures/puzzles/#1.png}{%
+      \includegraphics[width=\linewidth]{figures/puzzles/#1}}{%
+      \fbox{\parbox[c][3.0cm][c]{0.92\linewidth}{\centering\footnotesize
+        \texttt{figures/puzzles/#1.png}\\[1mm](not supplied yet)}}}
+    \\[1mm]{\footnotesize #2}
+  \end{minipage}\hfill}
+
+\noindent
+\puzfig{chess}{chess}\puzfig{sudoku}{sudoku}\puzfig{minesweeper}{minesweeper}
+
+\vspace{4mm}\noindent
+\puzfig{maze}{maze}\puzfig{nlnavigation}{nl-navigation}\puzfig{nonogram}{nonogram}
+
+\vspace{4mm}\noindent
+\puzfig{skyscraper}{skyscraper}\puzfig{aquarium}{aquarium}\puzfig{starbattle}{star battle}
+
+\vspace{4mm}\noindent
+\puzfig{treesandtents}{trees \& tents}\puzfig{tango}{tango}\hspace{0.32\textwidth}

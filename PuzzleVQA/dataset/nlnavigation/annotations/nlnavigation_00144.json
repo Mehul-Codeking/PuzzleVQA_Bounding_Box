@@ -1,0 +1,236 @@
+{
+  "puzzle_id": "nlnavigation_00144",
+  "task": "nlnavigation",
+  "width": 260,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Bank",
+      "Church",
+      "Garden",
+      "Tower"
+    ],
+    "edges": [
+      [
+        "Tower",
+        "Bakery",
+        "north"
+      ],
+      [
+        "Bakery",
+        "Garden",
+        "west"
+      ],
+      [
+        "Garden",
+        "Bank",
+        "south"
+      ],
+      [
+        "Bank",
+        "Church",
+        "south"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        0,
+        -1
+      ],
+      "Bank": [
+        -1,
+        0
+      ],
+      "Church": [
+        -1,
+        1
+      ],
+      "Garden": [
+        -1,
+        -1
+      ],
+      "Tower": [
+        0,
+        0
+      ]
+    },
+    "start": "Tower",
+    "target": "Bakery",
+    "path": [
+      "Tower",
+      "Bakery"
+    ],
+    "text": "Bakery is north of Tower.\nGarden is west of Bakery.\nBank is south of Garden.\nChurch is south of Bank.\n\nStart: Tower\nFind the nearest Bakery.",
+    "difficulty": "easy",
+    "seed": 1000143
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        280,
+        101,
+        341
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Church",
+        "grid": [
+          -1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        40,
+        101,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Tower",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1000143,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

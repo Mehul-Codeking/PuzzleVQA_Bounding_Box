@@ -1,0 +1,418 @@
+{
+  "puzzle_id": "nlnavigation_00434",
+  "task": "nlnavigation",
+  "width": 500,
+  "height": 500,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Bank",
+      "Bridge",
+      "Cafe",
+      "Garden",
+      "Hospital",
+      "Library",
+      "Market",
+      "Museum",
+      "Park",
+      "Station"
+    ],
+    "edges": [
+      [
+        "Station",
+        "Bridge",
+        "east"
+      ],
+      [
+        "Bridge",
+        "Market",
+        "south"
+      ],
+      [
+        "Bridge",
+        "Library",
+        "north"
+      ],
+      [
+        "Bridge",
+        "Bakery",
+        "east"
+      ],
+      [
+        "Library",
+        "Cafe",
+        "west"
+      ],
+      [
+        "Cafe",
+        "Museum",
+        "west"
+      ],
+      [
+        "Market",
+        "Bank",
+        "east"
+      ],
+      [
+        "Station",
+        "Park",
+        "south"
+      ],
+      [
+        "Library",
+        "Garden",
+        "north"
+      ],
+      [
+        "Station",
+        "Hospital",
+        "west"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        2,
+        0
+      ],
+      "Bank": [
+        2,
+        1
+      ],
+      "Bridge": [
+        1,
+        0
+      ],
+      "Cafe": [
+        0,
+        -1
+      ],
+      "Garden": [
+        1,
+        -2
+      ],
+      "Hospital": [
+        -1,
+        0
+      ],
+      "Library": [
+        1,
+        -1
+      ],
+      "Market": [
+        1,
+        1
+      ],
+      "Museum": [
+        -1,
+        -1
+      ],
+      "Park": [
+        0,
+        1
+      ],
+      "Station": [
+        0,
+        0
+      ]
+    },
+    "start": "Station",
+    "target": "Garden",
+    "path": [
+      "Station",
+      "Bridge",
+      "Library",
+      "Garden"
+    ],
+    "text": "Bridge is east of Station.\nMarket is south of Bridge.\nLibrary is north of Bridge.\nBakery is east of Bridge.\nCafe is west of Library.\nMuseum is west of Cafe.\nBank is east of Market.\nPark is south of Station.\nGarden is north of Library.\nHospital is west of Station.\n\nStart: Station\nFind the nearest Garden.",
+    "difficulty": "hard",
+    "seed": 1200099
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        280,
+        461,
+        341
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          2,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        400,
+        461,
+        461
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          2,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Bridge",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Cafe",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          1,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        280,
+        101,
+        341
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Hospital",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        400,
+        341,
+        461
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o9",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o10",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        400,
+        221,
+        461
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "landmark": "Park",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o11",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "landmark": "Station",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1200099,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

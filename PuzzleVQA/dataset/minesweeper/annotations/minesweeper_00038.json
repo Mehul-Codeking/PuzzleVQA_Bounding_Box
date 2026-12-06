@@ -1,0 +1,440 @@
+{
+  "puzzle_id": "minesweeper_00038",
+  "task": "minesweeper",
+  "width": 284,
+  "height": 284,
+  "state": {
+    "w": 6,
+    "h": 6,
+    "visible": [
+      [
+        0,
+        -1,
+        1,
+        -1,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        2,
+        -1,
+        -1,
+        1
+      ],
+      [
+        0,
+        -1,
+        -1,
+        -1,
+        3,
+        -1
+      ],
+      [
+        1,
+        1,
+        2,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "counts": [
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "mines": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "glyphs": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        2,
+        4,
+        3
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        5,
+        2,
+        1
+      ]
+    ],
+    "difficulty": "easy",
+    "seed": 1000037
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        115,
+        23,
+        127,
+        41
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "cell": [
+          0,
+          2
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o2",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        114,
+        67,
+        127,
+        85
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "cell": [
+          1,
+          2
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o3",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        247,
+        67,
+        259,
+        85
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "cell": [
+          1,
+          5
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o4",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        201,
+        111,
+        215,
+        129
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "cell": [
+          2,
+          4
+        ],
+        "value": 3
+      },
+      "area_px": 140
+    },
+    {
+      "id": "o5",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        155,
+        39,
+        173
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "cell": [
+          3,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o6",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        71,
+        155,
+        83,
+        173
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "cell": [
+          3,
+          1
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o7",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        114,
+        155,
+        127,
+        173
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          3,
+          2
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o8",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        199,
+        39,
+        217
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cell": [
+          4,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o9",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        243,
+        39,
+        261
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "cell": [
+          5,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o10",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        115,
+        243,
+        127,
+        261
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "cell": [
+          5,
+          2
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "hidden_cell",
+      "is_thing": false,
+      "color": [
+        150,
+        150,
+        150
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "revealed_cell",
+      "is_thing": false,
+      "color": [
+        225,
+        225,
+        225
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "number_glyph",
+      "is_thing": true,
+      "color": [
+        200,
+        30,
+        30
+      ]
+    }
+  ],
+  "seed": 1000037,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

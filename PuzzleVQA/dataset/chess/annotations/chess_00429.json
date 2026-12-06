@@ -1,0 +1,467 @@
+{
+  "puzzle_id": "chess_00429",
+  "task": "chess",
+  "width": 512,
+  "height": 512,
+  "state": {
+    "fen": "3B4/R4K2/6pk/3p3p/3n4/1b6/p7/8 w - - 0 51",
+    "mate_len": 3,
+    "solver_moves": [
+      "f7g8",
+      "a7a6",
+      "a6e6"
+    ],
+    "full_solution": [
+      {
+        "ply": 0,
+        "uci": "f7g8",
+        "san": "Kg8",
+        "by": "solver",
+        "fen_after": "3B2K1/R7/6pk/3p3p/3n4/1b6/p7/8 b - - 1 51",
+        "is_mate": false
+      },
+      {
+        "ply": 1,
+        "uci": "g6g5",
+        "san": "g5",
+        "by": "opponent",
+        "fen_after": "3B2K1/R7/7k/3p2pp/3n4/1b6/p7/8 w - - 0 52",
+        "is_mate": false
+      },
+      {
+        "ply": 2,
+        "uci": "a7a6",
+        "san": "Ra6+",
+        "by": "solver",
+        "fen_after": "3B2K1/8/R6k/3p2pp/3n4/1b6/p7/8 b - - 1 52",
+        "is_mate": false
+      },
+      {
+        "ply": 3,
+        "uci": "d4e6",
+        "san": "Ne6",
+        "by": "opponent",
+        "fen_after": "3B2K1/8/R3n2k/3p2pp/8/1b6/p7/8 w - - 2 53",
+        "is_mate": false
+      },
+      {
+        "ply": 4,
+        "uci": "a6e6",
+        "san": "Rxe6#",
+        "by": "solver",
+        "fen_after": "3B2K1/8/4R2k/3p2pp/8/1b6/p7/8 b - - 0 53",
+        "is_mate": true
+      }
+    ],
+    "pieces": [
+      {
+        "square": "a2",
+        "type": "black_pawn",
+        "file": 0,
+        "rank": 1
+      },
+      {
+        "square": "b3",
+        "type": "black_bishop",
+        "file": 1,
+        "rank": 2
+      },
+      {
+        "square": "d4",
+        "type": "black_knight",
+        "file": 3,
+        "rank": 3
+      },
+      {
+        "square": "d5",
+        "type": "black_pawn",
+        "file": 3,
+        "rank": 4
+      },
+      {
+        "square": "h5",
+        "type": "black_pawn",
+        "file": 7,
+        "rank": 4
+      },
+      {
+        "square": "g6",
+        "type": "black_pawn",
+        "file": 6,
+        "rank": 5
+      },
+      {
+        "square": "h6",
+        "type": "black_king",
+        "file": 7,
+        "rank": 5
+      },
+      {
+        "square": "a7",
+        "type": "white_rook",
+        "file": 0,
+        "rank": 6
+      },
+      {
+        "square": "f7",
+        "type": "white_king",
+        "file": 5,
+        "rank": 6
+      },
+      {
+        "square": "d8",
+        "type": "white_bishop",
+        "file": 3,
+        "rank": 7
+      }
+    ],
+    "n_pieces": 10,
+    "lichess_id": "2AcWR",
+    "rating": 2127,
+    "difficulty": "hard",
+    "seed": 1200094,
+    "split": "all",
+    "pool_index": 529,
+    "pool_capacity": 1530,
+    "source": "lichess",
+    "mate_move": null
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 9,
+      "class_name": "black_pawn",
+      "bbox": [
+        14,
+        395,
+        50,
+        442
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "square": "a2",
+        "file": 0,
+        "rank": 1
+      },
+      "area_px": 1086
+    },
+    {
+      "id": "o2",
+      "class_id": 11,
+      "class_name": "black_bishop",
+      "bbox": [
+        71,
+        326,
+        121,
+        377
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "square": "b3",
+        "file": 1,
+        "rank": 2
+      },
+      "area_px": 1191
+    },
+    {
+      "id": "o3",
+      "class_id": 10,
+      "class_name": "black_knight",
+      "bbox": [
+        199,
+        265,
+        248,
+        313
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "square": "d4",
+        "file": 3,
+        "rank": 3
+      },
+      "area_px": 1654
+    },
+    {
+      "id": "o4",
+      "class_id": 9,
+      "class_name": "black_pawn",
+      "bbox": [
+        206,
+        203,
+        242,
+        250
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "square": "d5",
+        "file": 3,
+        "rank": 4
+      },
+      "area_px": 1086
+    },
+    {
+      "id": "o5",
+      "class_id": 9,
+      "class_name": "black_pawn",
+      "bbox": [
+        462,
+        203,
+        498,
+        250
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "square": "h5",
+        "file": 7,
+        "rank": 4
+      },
+      "area_px": 1086
+    },
+    {
+      "id": "o6",
+      "class_id": 9,
+      "class_name": "black_pawn",
+      "bbox": [
+        398,
+        139,
+        434,
+        186
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "square": "g6",
+        "file": 6,
+        "rank": 5
+      },
+      "area_px": 1086
+    },
+    {
+      "id": "o7",
+      "class_id": 14,
+      "class_name": "black_king",
+      "bbox": [
+        455,
+        135,
+        505,
+        186
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "square": "h6",
+        "file": 7,
+        "rank": 5
+      },
+      "area_px": 1517
+    },
+    {
+      "id": "o8",
+      "class_id": 6,
+      "class_name": "white_rook",
+      "bbox": [
+        11,
+        75,
+        53,
+        121
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "square": "a7",
+        "file": 0,
+        "rank": 6
+      },
+      "area_px": 1472
+    },
+    {
+      "id": "o9",
+      "class_id": 8,
+      "class_name": "white_king",
+      "bbox": [
+        327,
+        71,
+        377,
+        122
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "square": "f7",
+        "file": 5,
+        "rank": 6
+      },
+      "area_px": 1522
+    },
+    {
+      "id": "o10",
+      "class_id": 5,
+      "class_name": "white_bishop",
+      "bbox": [
+        199,
+        6,
+        249,
+        57
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "square": "d8",
+        "file": 3,
+        "rank": 7
+      },
+      "area_px": 1187
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "light_square",
+      "is_thing": false,
+      "color": [
+        240,
+        217,
+        181
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "dark_square",
+      "is_thing": false,
+      "color": [
+        181,
+        136,
+        99
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "white_pawn",
+      "is_thing": true,
+      "color": [
+        30,
+        140,
+        220
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "white_knight",
+      "is_thing": true,
+      "color": [
+        30,
+        140,
+        220
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "white_bishop",
+      "is_thing": true,
+      "color": [
+        30,
+        140,
+        220
+      ]
+    },
+    {
+      "class_id": 6,
+      "name": "white_rook",
+      "is_thing": true,
+      "color": [
+        30,
+        140,
+        220
+      ]
+    },
+    {
+      "class_id": 7,
+      "name": "white_queen",
+      "is_thing": true,
+      "color": [
+        30,
+        140,
+        220
+      ]
+    },
+    {
+      "class_id": 8,
+      "name": "white_king",
+      "is_thing": true,
+      "color": [
+        30,
+        140,
+        220
+      ]
+    },
+    {
+      "class_id": 9,
+      "name": "black_pawn",
+      "is_thing": true,
+      "color": [
+        220,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 10,
+      "name": "black_knight",
+      "is_thing": true,
+      "color": [
+        220,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 11,
+      "name": "black_bishop",
+      "is_thing": true,
+      "color": [
+        220,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 12,
+      "name": "black_rook",
+      "is_thing": true,
+      "color": [
+        220,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 13,
+      "name": "black_queen",
+      "is_thing": true,
+      "color": [
+        220,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 14,
+      "name": "black_king",
+      "is_thing": true,
+      "color": [
+        220,
+        60,
+        60
+      ]
+    }
+  ],
+  "seed": 1200094,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

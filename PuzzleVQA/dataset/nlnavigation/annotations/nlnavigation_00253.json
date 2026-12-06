@@ -1,0 +1,328 @@
+{
+  "puzzle_id": "nlnavigation_00253",
+  "task": "nlnavigation",
+  "width": 500,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Bank",
+      "Church",
+      "Market",
+      "Museum",
+      "Park",
+      "School",
+      "Station"
+    ],
+    "edges": [
+      [
+        "Station",
+        "Museum",
+        "east"
+      ],
+      [
+        "Museum",
+        "Church",
+        "south"
+      ],
+      [
+        "Museum",
+        "Market",
+        "east"
+      ],
+      [
+        "Market",
+        "Bank",
+        "north"
+      ],
+      [
+        "Market",
+        "Park",
+        "east"
+      ],
+      [
+        "Museum",
+        "School",
+        "north"
+      ],
+      [
+        "Church",
+        "Bakery",
+        "west"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        0,
+        1
+      ],
+      "Bank": [
+        2,
+        -1
+      ],
+      "Church": [
+        1,
+        1
+      ],
+      "Market": [
+        2,
+        0
+      ],
+      "Museum": [
+        1,
+        0
+      ],
+      "Park": [
+        3,
+        0
+      ],
+      "School": [
+        1,
+        -1
+      ],
+      "Station": [
+        0,
+        0
+      ]
+    },
+    "start": "Station",
+    "target": "Bank",
+    "path": [
+      "Station",
+      "Museum",
+      "Market",
+      "Bank"
+    ],
+    "text": "Museum is east of Station.\nChurch is south of Museum.\nMarket is east of Museum.\nBank is north of Market.\nPark is east of Market.\nSchool is north of Museum.\nBakery is west of Church.\n\nStart: Station\nFind the nearest Bank.",
+    "difficulty": "medium",
+    "seed": 1100085
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        280,
+        101,
+        341
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Church",
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          2,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        160,
+        461,
+        221
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Park",
+        "grid": [
+          3,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "School",
+        "grid": [
+          1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "Station",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1100085,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

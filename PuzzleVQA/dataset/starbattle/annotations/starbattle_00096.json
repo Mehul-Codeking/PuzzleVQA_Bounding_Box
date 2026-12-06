@@ -1,0 +1,332 @@
+{
+  "puzzle_id": "starbattle_00096",
+  "task": "starbattle",
+  "width": 378,
+  "height": 378,
+  "state": {
+    "n": 6,
+    "stars_per_unit": 1,
+    "regions": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        1,
+        2,
+        1
+      ],
+      [
+        3,
+        3,
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        5,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        3,
+        2,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        5,
+        2,
+        4,
+        4
+      ]
+    ],
+    "solution_stars": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "givens": [
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "value": 1
+      }
+    ],
+    "reveal_frac": 0.5,
+    "difficulty": "easy",
+    "seed": 1000095
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        30,
+        30,
+        187,
+        187
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "region_id": 0,
+        "n_cells": 6
+      },
+      "area_px": 14932
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        192,
+        30,
+        349,
+        187
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "region_id": 1,
+        "n_cells": 6
+      },
+      "area_px": 15386
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        192,
+        84,
+        295,
+        349
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "region_id": 2,
+        "n_cells": 6
+      },
+      "area_px": 14932
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        30,
+        84,
+        187,
+        295
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "region_id": 3,
+        "n_cells": 6
+      },
+      "area_px": 14932
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        246,
+        192,
+        349,
+        349
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "region_id": 4,
+        "n_cells": 6
+      },
+      "area_px": 15810
+    },
+    {
+      "id": "o6",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        30,
+        192,
+        187,
+        349
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "region_id": 5,
+        "n_cells": 6
+      },
+      "area_px": 15598
+    },
+    {
+      "id": "o7",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        144,
+        35,
+        180,
+        69
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          0,
+          2
+        ],
+        "region_id": 0
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o8",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        198,
+        143,
+        234,
+        177
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cell": [
+          2,
+          3
+        ],
+        "region_id": 2
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o9",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        90,
+        197,
+        126,
+        231
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "cell": [
+          3,
+          1
+        ],
+        "region_id": 3
+      },
+      "area_px": 454
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        180,
+        180,
+        180
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "region_border",
+      "is_thing": false,
+      "color": [
+        25,
+        25,
+        35
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "region",
+      "is_thing": true,
+      "color": [
+        120,
+        90,
+        200
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "star",
+      "is_thing": true,
+      "color": [
+        250,
+        190,
+        20
+      ]
+    }
+  ],
+  "seed": 1000095,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

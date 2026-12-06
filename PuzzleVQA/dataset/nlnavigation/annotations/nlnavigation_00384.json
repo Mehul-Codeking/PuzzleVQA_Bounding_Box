@@ -1,0 +1,416 @@
+{
+  "puzzle_id": "nlnavigation_00384",
+  "task": "nlnavigation",
+  "width": 500,
+  "height": 620,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Bridge",
+      "Cafe",
+      "Garden",
+      "Library",
+      "Market",
+      "Park",
+      "School",
+      "Stadium",
+      "Station",
+      "Tower"
+    ],
+    "edges": [
+      [
+        "School",
+        "Park",
+        "north"
+      ],
+      [
+        "School",
+        "Garden",
+        "south"
+      ],
+      [
+        "School",
+        "Tower",
+        "east"
+      ],
+      [
+        "Tower",
+        "Station",
+        "north"
+      ],
+      [
+        "Tower",
+        "Market",
+        "east"
+      ],
+      [
+        "Park",
+        "Bakery",
+        "west"
+      ],
+      [
+        "Garden",
+        "Cafe",
+        "south"
+      ],
+      [
+        "Station",
+        "Library",
+        "north"
+      ],
+      [
+        "Cafe",
+        "Stadium",
+        "west"
+      ],
+      [
+        "Garden",
+        "Bridge",
+        "west"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        -1,
+        -1
+      ],
+      "Bridge": [
+        -1,
+        1
+      ],
+      "Cafe": [
+        0,
+        2
+      ],
+      "Garden": [
+        0,
+        1
+      ],
+      "Library": [
+        1,
+        -2
+      ],
+      "Market": [
+        2,
+        0
+      ],
+      "Park": [
+        0,
+        -1
+      ],
+      "School": [
+        0,
+        0
+      ],
+      "Stadium": [
+        -1,
+        2
+      ],
+      "Station": [
+        1,
+        -1
+      ],
+      "Tower": [
+        1,
+        0
+      ]
+    },
+    "start": "School",
+    "target": "Tower",
+    "path": [
+      "School",
+      "Tower"
+    ],
+    "text": "Park is north of School.\nGarden is south of School.\nTower is east of School.\nStation is north of Tower.\nMarket is east of Tower.\nBakery is west of Park.\nCafe is south of Garden.\nLibrary is north of Station.\nStadium is west of Cafe.\nBridge is west of Garden.\n\nStart: School\nFind the nearest Tower.",
+    "difficulty": "hard",
+    "seed": 1200049
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        400,
+        101,
+        461
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Bridge",
+        "grid": [
+          -1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        520,
+        221,
+        581
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Cafe",
+        "grid": [
+          0,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        400,
+        221,
+        461
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          1,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        280,
+        461,
+        341
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          2,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Park",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "School",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o9",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        520,
+        101,
+        581
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "landmark": "Stadium",
+        "grid": [
+          -1,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o10",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "landmark": "Station",
+        "grid": [
+          1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o11",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "landmark": "Tower",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1200049,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

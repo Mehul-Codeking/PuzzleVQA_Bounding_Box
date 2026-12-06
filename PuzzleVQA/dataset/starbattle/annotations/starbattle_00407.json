@@ -1,0 +1,623 @@
+{
+  "puzzle_id": "starbattle_00407",
+  "task": "starbattle",
+  "width": 594,
+  "height": 594,
+  "state": {
+    "n": 10,
+    "stars_per_unit": 1,
+    "regions": [
+      [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        4,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      [
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        2,
+        3,
+        3,
+        3
+      ],
+      [
+        7,
+        7,
+        4,
+        4,
+        4,
+        4,
+        2,
+        5,
+        3,
+        3
+      ],
+      [
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        7,
+        7,
+        9,
+        6,
+        6,
+        8,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        9,
+        7,
+        9,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      [
+        9,
+        9,
+        9,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    ],
+    "solution_stars": [
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "givens": [
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          2,
+          7
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          5,
+          6
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          6,
+          3
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          7,
+          1
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          8,
+          5
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          9,
+          2
+        ],
+        "value": 1
+      }
+    ],
+    "reveal_frac": 0.8,
+    "difficulty": "hard",
+    "seed": 1200072
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        462,
+        30,
+        565,
+        133
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "region_id": 0,
+        "n_cells": 4
+      },
+      "area_px": 10404
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        30,
+        30,
+        241,
+        241
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "region_id": 1,
+        "n_cells": 12
+      },
+      "area_px": 31574
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        246,
+        30,
+        457,
+        295
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "region_id": 2,
+        "n_cells": 12
+      },
+      "area_px": 31362
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        408,
+        138,
+        565,
+        295
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "region_id": 3,
+        "n_cells": 7
+      },
+      "area_px": 18407
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        138,
+        84,
+        349,
+        295
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "region_id": 4,
+        "n_cells": 12
+      },
+      "area_px": 31574
+    },
+    {
+      "id": "o6",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        354,
+        246,
+        565,
+        457
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "region_id": 5,
+        "n_cells": 13
+      },
+      "area_px": 34383
+    },
+    {
+      "id": "o7",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        138,
+        300,
+        349,
+        457
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "region_id": 6,
+        "n_cells": 10
+      },
+      "area_px": 26168
+    },
+    {
+      "id": "o8",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        30,
+        246,
+        133,
+        511
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "region_id": 7,
+        "n_cells": 9
+      },
+      "area_px": 23359
+    },
+    {
+      "id": "o9",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        246,
+        408,
+        565,
+        565
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "region_id": 8,
+        "n_cells": 13
+      },
+      "area_px": 34171
+    },
+    {
+      "id": "o10",
+      "class_id": 3,
+      "class_name": "region",
+      "bbox": [
+        30,
+        408,
+        241,
+        565
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "region_id": 9,
+        "n_cells": 8
+      },
+      "area_px": 20338
+    },
+    {
+      "id": "o11",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        36,
+        89,
+        72,
+        123
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "cell": [
+          1,
+          0
+        ],
+        "region_id": 1
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o12",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        414,
+        143,
+        450,
+        177
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "cell": [
+          2,
+          7
+        ],
+        "region_id": 2
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o13",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        252,
+        251,
+        288,
+        285
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "cell": [
+          4,
+          4
+        ],
+        "region_id": 4
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o14",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        360,
+        305,
+        396,
+        339
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "cell": [
+          5,
+          6
+        ],
+        "region_id": 5
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o15",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        198,
+        359,
+        234,
+        393
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "cell": [
+          6,
+          3
+        ],
+        "region_id": 6
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o16",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        90,
+        413,
+        126,
+        447
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "cell": [
+          7,
+          1
+        ],
+        "region_id": 7
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o17",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        306,
+        467,
+        342,
+        501
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "cell": [
+          8,
+          5
+        ],
+        "region_id": 8
+      },
+      "area_px": 454
+    },
+    {
+      "id": "o18",
+      "class_id": 4,
+      "class_name": "star",
+      "bbox": [
+        144,
+        521,
+        180,
+        555
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "cell": [
+          9,
+          2
+        ],
+        "region_id": 9
+      },
+      "area_px": 454
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        180,
+        180,
+        180
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "region_border",
+      "is_thing": false,
+      "color": [
+        25,
+        25,
+        35
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "region",
+      "is_thing": true,
+      "color": [
+        120,
+        90,
+        200
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "star",
+      "is_thing": true,
+      "color": [
+        250,
+        190,
+        20
+      ]
+    }
+  ],
+  "seed": 1200072,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

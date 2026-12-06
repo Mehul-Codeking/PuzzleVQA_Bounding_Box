@@ -1,0 +1,416 @@
+{
+  "puzzle_id": "nlnavigation_00389",
+  "task": "nlnavigation",
+  "width": 620,
+  "height": 500,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Bank",
+      "Bridge",
+      "Cafe",
+      "Library",
+      "Market",
+      "Museum",
+      "School",
+      "Stadium",
+      "Theatre",
+      "Tower"
+    ],
+    "edges": [
+      [
+        "Bridge",
+        "Theatre",
+        "north"
+      ],
+      [
+        "Theatre",
+        "Cafe",
+        "north"
+      ],
+      [
+        "Cafe",
+        "Tower",
+        "east"
+      ],
+      [
+        "Cafe",
+        "Library",
+        "west"
+      ],
+      [
+        "Tower",
+        "School",
+        "south"
+      ],
+      [
+        "Theatre",
+        "Museum",
+        "west"
+      ],
+      [
+        "Tower",
+        "Bank",
+        "east"
+      ],
+      [
+        "Bridge",
+        "Bakery",
+        "west"
+      ],
+      [
+        "Museum",
+        "Stadium",
+        "west"
+      ],
+      [
+        "Library",
+        "Market",
+        "north"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        -1,
+        0
+      ],
+      "Bank": [
+        2,
+        -2
+      ],
+      "Bridge": [
+        0,
+        0
+      ],
+      "Cafe": [
+        0,
+        -2
+      ],
+      "Library": [
+        -1,
+        -2
+      ],
+      "Market": [
+        -1,
+        -3
+      ],
+      "Museum": [
+        -1,
+        -1
+      ],
+      "School": [
+        1,
+        -1
+      ],
+      "Stadium": [
+        -2,
+        -1
+      ],
+      "Theatre": [
+        0,
+        -1
+      ],
+      "Tower": [
+        1,
+        -2
+      ]
+    },
+    "start": "Bridge",
+    "target": "Theatre",
+    "path": [
+      "Bridge",
+      "Theatre"
+    ],
+    "text": "Theatre is north of Bridge.\nCafe is north of Theatre.\nTower is east of Cafe.\nLibrary is west of Cafe.\nSchool is south of Tower.\nMuseum is west of Theatre.\nBank is east of Tower.\nBakery is west of Bridge.\nStadium is west of Museum.\nMarket is north of Library.\n\nStart: Bridge\nFind the nearest Theatre.",
+    "difficulty": "hard",
+    "seed": 1200054
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        400,
+        221,
+        461
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        520,
+        160,
+        581,
+        221
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          2,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        280,
+        400,
+        341,
+        461
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Bridge",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Cafe",
+        "grid": [
+          0,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          -1,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          -1,
+          -3
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        280,
+        461,
+        341
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "School",
+        "grid": [
+          1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o9",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        280,
+        101,
+        341
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "landmark": "Stadium",
+        "grid": [
+          -2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o10",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "landmark": "Theatre",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o11",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        160,
+        461,
+        221
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "landmark": "Tower",
+        "grid": [
+          1,
+          -2
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1200054,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

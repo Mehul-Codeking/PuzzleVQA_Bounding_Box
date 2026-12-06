@@ -1,0 +1,236 @@
+{
+  "puzzle_id": "nlnavigation_00123",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Library",
+      "Market",
+      "Theatre",
+      "Tower"
+    ],
+    "edges": [
+      [
+        "Tower",
+        "Market",
+        "north"
+      ],
+      [
+        "Market",
+        "Bakery",
+        "west"
+      ],
+      [
+        "Bakery",
+        "Library",
+        "west"
+      ],
+      [
+        "Market",
+        "Theatre",
+        "north"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        -1,
+        -1
+      ],
+      "Library": [
+        -2,
+        -1
+      ],
+      "Market": [
+        0,
+        -1
+      ],
+      "Theatre": [
+        0,
+        -2
+      ],
+      "Tower": [
+        0,
+        0
+      ]
+    },
+    "start": "Tower",
+    "target": "Market",
+    "path": [
+      "Tower",
+      "Market"
+    ],
+    "text": "Market is north of Tower.\nBakery is west of Market.\nLibrary is west of Bakery.\nTheatre is north of Market.\n\nStart: Tower\nFind the nearest Market.",
+    "difficulty": "easy",
+    "seed": 1000122
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          -2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Theatre",
+        "grid": [
+          0,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Tower",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1000122,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

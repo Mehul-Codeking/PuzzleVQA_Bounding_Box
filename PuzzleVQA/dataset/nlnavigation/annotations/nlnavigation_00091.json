@@ -1,0 +1,236 @@
+{
+  "puzzle_id": "nlnavigation_00091",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 260,
+  "state": {
+    "landmarks": [
+      "Hospital",
+      "Library",
+      "Park",
+      "School",
+      "Theatre"
+    ],
+    "edges": [
+      [
+        "Park",
+        "School",
+        "north"
+      ],
+      [
+        "Park",
+        "Hospital",
+        "west"
+      ],
+      [
+        "School",
+        "Theatre",
+        "west"
+      ],
+      [
+        "Park",
+        "Library",
+        "east"
+      ]
+    ],
+    "positions": {
+      "Hospital": [
+        -1,
+        0
+      ],
+      "Library": [
+        1,
+        0
+      ],
+      "Park": [
+        0,
+        0
+      ],
+      "School": [
+        0,
+        -1
+      ],
+      "Theatre": [
+        -1,
+        -1
+      ]
+    },
+    "start": "Park",
+    "target": "School",
+    "path": [
+      "Park",
+      "School"
+    ],
+    "text": "School is north of Park.\nHospital is west of Park.\nTheatre is west of School.\nLibrary is east of Park.\n\nStart: Park\nFind the nearest School.",
+    "difficulty": "easy",
+    "seed": 1000090
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Hospital",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Park",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "School",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        40,
+        101,
+        101
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Theatre",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1000090,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

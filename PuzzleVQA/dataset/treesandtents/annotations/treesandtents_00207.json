@@ -1,0 +1,796 @@
+{
+  "puzzle_id": "treesandtents_00207",
+  "task": "treesandtents",
+  "width": 540,
+  "height": 540,
+  "state": {
+    "n": 8,
+    "trees": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "solution_tents": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        7,
+        4
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ],
+    "row_counts": [
+      3,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "col_counts": [
+      3,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0
+    ],
+    "givens": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          3,
+          5
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          4,
+          3
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          7,
+          4
+        ],
+        "value": 1
+      }
+    ],
+    "reveal_frac": 0.52,
+    "difficulty": "medium",
+    "seed": 1100039
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        119,
+        63,
+        152,
+        100
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        281,
+        63,
+        314,
+        100
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "cell": [
+          0,
+          4
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        173,
+        117,
+        206,
+        154
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        65,
+        225,
+        98,
+        262
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        65,
+        279,
+        98,
+        316
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "cell": [
+          4,
+          0
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o6",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        335,
+        279,
+        368,
+        316
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o7",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        227,
+        333,
+        260,
+        370
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          5,
+          3
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o8",
+      "class_id": 3,
+      "class_name": "tree",
+      "bbox": [
+        281,
+        387,
+        314,
+        424
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cell": [
+          6,
+          4
+        ]
+      },
+      "area_px": 549
+    },
+    {
+      "id": "o9",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        72,
+        34,
+        90
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "axis": "row",
+        "index": 0,
+        "value": 3
+      },
+      "area_px": 140
+    },
+    {
+      "id": "o10",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        126,
+        35,
+        144
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "axis": "row",
+        "index": 1,
+        "value": 0
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o11",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        22,
+        180,
+        34,
+        198
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "axis": "row",
+        "index": 2,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o12",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        22,
+        234,
+        34,
+        252
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "axis": "row",
+        "index": 3,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o13",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        22,
+        288,
+        34,
+        306
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "axis": "row",
+        "index": 4,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o14",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        22,
+        342,
+        34,
+        360
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "axis": "row",
+        "index": 5,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o15",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        396,
+        35,
+        414
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "axis": "row",
+        "index": 6,
+        "value": 0
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o16",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        22,
+        450,
+        34,
+        468
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "axis": "row",
+        "index": 7,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o17",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        74,
+        18,
+        88,
+        36
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "axis": "col",
+        "index": 0,
+        "value": 3
+      },
+      "area_px": 140
+    },
+    {
+      "id": "o18",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        128,
+        18,
+        143,
+        36
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "axis": "col",
+        "index": 1,
+        "value": 0
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o19",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        184,
+        18,
+        196,
+        36
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "axis": "col",
+        "index": 2,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o20",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        238,
+        18,
+        250,
+        36
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "axis": "col",
+        "index": 3,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o21",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        292,
+        18,
+        304,
+        36
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "axis": "col",
+        "index": 4,
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o22",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        345,
+        18,
+        358,
+        36
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "axis": "col",
+        "index": 5,
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o23",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        398,
+        18,
+        413,
+        36
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "axis": "col",
+        "index": 6,
+        "value": 0
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o24",
+      "class_id": 4,
+      "class_name": "clue_digit",
+      "bbox": [
+        452,
+        18,
+        467,
+        36
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "axis": "col",
+        "index": 7,
+        "value": 0
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o25",
+      "class_id": 5,
+      "class_name": "tent",
+      "bbox": [
+        63,
+        65,
+        100,
+        98
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "area_px": 625
+    },
+    {
+      "id": "o26",
+      "class_id": 5,
+      "class_name": "tent",
+      "bbox": [
+        333,
+        227,
+        370,
+        260
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "cell": [
+          3,
+          5
+        ]
+      },
+      "area_px": 625
+    },
+    {
+      "id": "o27",
+      "class_id": 5,
+      "class_name": "tent",
+      "bbox": [
+        225,
+        281,
+        262,
+        314
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "cell": [
+          4,
+          3
+        ]
+      },
+      "area_px": 625
+    },
+    {
+      "id": "o28",
+      "class_id": 5,
+      "class_name": "tent",
+      "bbox": [
+        279,
+        443,
+        316,
+        476
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "cell": [
+          7,
+          4
+        ]
+      },
+      "area_px": 625
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "cell",
+      "is_thing": false,
+      "color": [
+        236,
+        246,
+        233
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        150,
+        165,
+        145
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "tree",
+      "is_thing": true,
+      "color": [
+        25,
+        120,
+        45
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "clue_digit",
+      "is_thing": true,
+      "color": [
+        190,
+        60,
+        20
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "tent",
+      "is_thing": true,
+      "color": [
+        235,
+        130,
+        40
+      ]
+    }
+  ],
+  "seed": 1100039,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

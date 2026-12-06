@@ -1,0 +1,98 @@
+% ============================================================================
+%  PuzzleVQA dataset documentation -- Part I: Localization
+%
+%  Compile on Overleaf with pdfLaTeX. Every package used here is in the
+%  standard Overleaf distribution; nothing needs installing.
+%
+%  Put puzzle screenshots into figures/puzzles/ and they will be picked up by
+%  the gallery section (section "Puzzle gallery"), which is written to degrade
+%  gracefully if an image is missing.
+% ============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+
+\hypersetup{colorlinks=true, linkcolor=black!70!blue, urlcolor=black!60!blue,
+            citecolor=black!60!blue}
+
+% ---- code listing style ----------------------------------------------------
+\definecolor{codebg}{RGB}{248,249,251}
+\definecolor{codekw}{RGB}{28,98,160}
+\definecolor{codestr}{RGB}{28,126,92}
+\definecolor{codecom}{RGB}{120,126,140}
+\definecolor{rulegray}{RGB}{200,205,215}
+
+\lstdefinestyle{py}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecom}\itshape,
+  numbers=left, numberstyle=\tiny\color{codecom}, numbersep=8pt,
+  frame=single, rulecolor=\color{rulegray},
+  breaklines=true, breakatwhitespace=true,
+  showstringspaces=false, columns=fullflexible,
+  xleftmargin=16pt, framexleftmargin=14pt,
+  captionpos=b,
+}
+\lstset{style=py}
+
+\newcommand{\pth}[1]{\texttt{\small #1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{\textbf{PuzzleVQA Dataset}\\[2mm]
+       \large Part I --- Localization: bounding boxes and puzzle state\\[1mm]
+       \normalsize over eleven procedurally generated puzzle types}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+This document specifies the \emph{localization} half of the PuzzleVQA dataset:
+90{,}951 rendered puzzle images across eleven puzzle types, each paired with
+exact bounding boxes and the full ground-truth state of the puzzle it depicts.
+
+The defining property is that \textbf{annotations are derived from render
+geometry rather than predicted}. The renderer records where it drew every
+object at draw time, so a box is not an estimate of where an object is --- it is
+a record of where the object was placed. No detector, no model and no manual
+labelling is involved anywhere in the pipeline.
+
+Part II, covering the PVQA question-answering benchmark built over the same
+eleven puzzles, is documented separately.
+\end{abstract}
+
+\vspace{4mm}
+\tableofcontents
+\newpage
+
+\input{sections/01_pipeline}
+\input{sections/02_puzzles}
+\input{sections/03_structure}
+\input{sections/04_splits}
+\input{sections/05_perturbations}
+\input{sections/06_handdrawn}
+\input{sections/07_guarantees}
+
+\end{document}

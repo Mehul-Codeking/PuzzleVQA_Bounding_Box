@@ -1,0 +1,1140 @@
+{
+  "puzzle_id": "sudoku_00306",
+  "task": "sudoku",
+  "width": 500,
+  "height": 500,
+  "state": {
+    "n": 9,
+    "box_rows": 3,
+    "box_cols": 3,
+    "puzzle": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        2,
+        3,
+        8,
+        0,
+        5,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        0,
+        5,
+        0,
+        1,
+        8
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        1,
+        7,
+        0,
+        3,
+        0,
+        0,
+        5,
+        6,
+        0
+      ],
+      [
+        6,
+        0,
+        8,
+        5,
+        0,
+        1,
+        9,
+        0,
+        3
+      ],
+      [
+        3,
+        5,
+        4,
+        0,
+        0,
+        6,
+        1,
+        0,
+        2
+      ]
+    ],
+    "solution": [
+      [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        8,
+        3,
+        1
+      ],
+      [
+        8,
+        3,
+        6,
+        1,
+        5,
+        4,
+        2,
+        9,
+        7
+      ],
+      [
+        9,
+        1,
+        7,
+        2,
+        3,
+        8,
+        4,
+        5,
+        6
+      ],
+      [
+        4,
+        8,
+        1,
+        9,
+        6,
+        7,
+        3,
+        2,
+        5
+      ],
+      [
+        7,
+        9,
+        3,
+        4,
+        2,
+        5,
+        6,
+        1,
+        8
+      ],
+      [
+        5,
+        6,
+        2,
+        8,
+        1,
+        3,
+        7,
+        4,
+        9
+      ],
+      [
+        1,
+        7,
+        9,
+        3,
+        8,
+        2,
+        5,
+        6,
+        4
+      ],
+      [
+        6,
+        2,
+        8,
+        5,
+        4,
+        1,
+        9,
+        7,
+        3
+      ],
+      [
+        3,
+        5,
+        4,
+        7,
+        9,
+        6,
+        1,
+        8,
+        2
+      ]
+    ],
+    "givens": [
+      [
+        0,
+        6,
+        8
+      ],
+      [
+        0,
+        8,
+        1
+      ],
+      [
+        1,
+        0,
+        8
+      ],
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        2,
+        0,
+        9
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        4,
+        3
+      ],
+      [
+        2,
+        5,
+        8
+      ],
+      [
+        2,
+        7,
+        5
+      ],
+      [
+        2,
+        8,
+        6
+      ],
+      [
+        3,
+        8,
+        5
+      ],
+      [
+        4,
+        1,
+        9
+      ],
+      [
+        4,
+        5,
+        5
+      ],
+      [
+        4,
+        7,
+        1
+      ],
+      [
+        4,
+        8,
+        8
+      ],
+      [
+        5,
+        0,
+        5
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        6,
+        1,
+        7
+      ],
+      [
+        6,
+        3,
+        3
+      ],
+      [
+        6,
+        6,
+        5
+      ],
+      [
+        6,
+        7,
+        6
+      ],
+      [
+        7,
+        0,
+        6
+      ],
+      [
+        7,
+        2,
+        8
+      ],
+      [
+        7,
+        3,
+        5
+      ],
+      [
+        7,
+        5,
+        1
+      ],
+      [
+        7,
+        6,
+        9
+      ],
+      [
+        7,
+        8,
+        3
+      ],
+      [
+        8,
+        0,
+        3
+      ],
+      [
+        8,
+        1,
+        5
+      ],
+      [
+        8,
+        2,
+        4
+      ],
+      [
+        8,
+        5,
+        6
+      ],
+      [
+        8,
+        6,
+        1
+      ],
+      [
+        8,
+        8,
+        2
+      ]
+    ],
+    "difficulty": "medium",
+    "seed": 1100138
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        346,
+        32,
+        362,
+        52
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "cell": [
+          0,
+          6
+        ],
+        "value": 8
+      },
+      "area_px": 234
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        451,
+        32,
+        466,
+        52
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "cell": [
+          0,
+          8
+        ],
+        "value": 1
+      },
+      "area_px": 161
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        34,
+        84,
+        50,
+        104
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "cell": [
+          1,
+          0
+        ],
+        "value": 8
+      },
+      "area_px": 234
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        138,
+        84,
+        154,
+        104
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "cell": [
+          1,
+          2
+        ],
+        "value": 6
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        242,
+        84,
+        258,
+        104
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "cell": [
+          1,
+          4
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o6",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        33,
+        136,
+        50,
+        156
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "cell": [
+          2,
+          0
+        ],
+        "value": 9
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o7",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        190,
+        136,
+        205,
+        156
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          2,
+          3
+        ],
+        "value": 2
+      },
+      "area_px": 186
+    },
+    {
+      "id": "o8",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        242,
+        136,
+        257,
+        156
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cell": [
+          2,
+          4
+        ],
+        "value": 3
+      },
+      "area_px": 195
+    },
+    {
+      "id": "o9",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        294,
+        136,
+        310,
+        156
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "cell": [
+          2,
+          5
+        ],
+        "value": 8
+      },
+      "area_px": 234
+    },
+    {
+      "id": "o10",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        398,
+        136,
+        414,
+        156
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "cell": [
+          2,
+          7
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o11",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        450,
+        136,
+        466,
+        156
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "cell": [
+          2,
+          8
+        ],
+        "value": 6
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o12",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        450,
+        188,
+        466,
+        208
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "cell": [
+          3,
+          8
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o13",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        85,
+        240,
+        102,
+        260
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "cell": [
+          4,
+          1
+        ],
+        "value": 9
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o14",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        294,
+        240,
+        310,
+        260
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "cell": [
+          4,
+          5
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o15",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        399,
+        240,
+        414,
+        260
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "cell": [
+          4,
+          7
+        ],
+        "value": 1
+      },
+      "area_px": 161
+    },
+    {
+      "id": "o16",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        450,
+        240,
+        466,
+        260
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "cell": [
+          4,
+          8
+        ],
+        "value": 8
+      },
+      "area_px": 234
+    },
+    {
+      "id": "o17",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        34,
+        292,
+        50,
+        312
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "cell": [
+          5,
+          0
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o18",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        346,
+        292,
+        361,
+        312
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "cell": [
+          5,
+          6
+        ],
+        "value": 7
+      },
+      "area_px": 146
+    },
+    {
+      "id": "o19",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        35,
+        344,
+        50,
+        364
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "cell": [
+          6,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 161
+    },
+    {
+      "id": "o20",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        86,
+        344,
+        101,
+        364
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "cell": [
+          6,
+          1
+        ],
+        "value": 7
+      },
+      "area_px": 146
+    },
+    {
+      "id": "o21",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        190,
+        344,
+        205,
+        364
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "cell": [
+          6,
+          3
+        ],
+        "value": 3
+      },
+      "area_px": 195
+    },
+    {
+      "id": "o22",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        346,
+        344,
+        362,
+        364
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "cell": [
+          6,
+          6
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o23",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        398,
+        344,
+        414,
+        364
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "cell": [
+          6,
+          7
+        ],
+        "value": 6
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o24",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        34,
+        396,
+        50,
+        416
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "cell": [
+          7,
+          0
+        ],
+        "value": 6
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o25",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        138,
+        396,
+        154,
+        416
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "cell": [
+          7,
+          2
+        ],
+        "value": 8
+      },
+      "area_px": 234
+    },
+    {
+      "id": "o26",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        190,
+        396,
+        206,
+        416
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "cell": [
+          7,
+          3
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o27",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        295,
+        396,
+        310,
+        416
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "cell": [
+          7,
+          5
+        ],
+        "value": 1
+      },
+      "area_px": 161
+    },
+    {
+      "id": "o28",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        345,
+        396,
+        362,
+        416
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "cell": [
+          7,
+          6
+        ],
+        "value": 9
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o29",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        450,
+        396,
+        465,
+        416
+      ],
+      "instance_id": 29,
+      "attrs": {
+        "cell": [
+          7,
+          8
+        ],
+        "value": 3
+      },
+      "area_px": 195
+    },
+    {
+      "id": "o30",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        34,
+        448,
+        49,
+        468
+      ],
+      "instance_id": 30,
+      "attrs": {
+        "cell": [
+          8,
+          0
+        ],
+        "value": 3
+      },
+      "area_px": 195
+    },
+    {
+      "id": "o31",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        86,
+        448,
+        102,
+        468
+      ],
+      "instance_id": 31,
+      "attrs": {
+        "cell": [
+          8,
+          1
+        ],
+        "value": 5
+      },
+      "area_px": 202
+    },
+    {
+      "id": "o32",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        137,
+        448,
+        154,
+        468
+      ],
+      "instance_id": 32,
+      "attrs": {
+        "cell": [
+          8,
+          2
+        ],
+        "value": 4
+      },
+      "area_px": 187
+    },
+    {
+      "id": "o33",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        294,
+        448,
+        310,
+        468
+      ],
+      "instance_id": 33,
+      "attrs": {
+        "cell": [
+          8,
+          5
+        ],
+        "value": 6
+      },
+      "area_px": 227
+    },
+    {
+      "id": "o34",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        347,
+        448,
+        362,
+        468
+      ],
+      "instance_id": 34,
+      "attrs": {
+        "cell": [
+          8,
+          6
+        ],
+        "value": 1
+      },
+      "area_px": 161
+    },
+    {
+      "id": "o35",
+      "class_id": 3,
+      "class_name": "given_digit",
+      "bbox": [
+        450,
+        448,
+        465,
+        468
+      ],
+      "instance_id": 35,
+      "attrs": {
+        "cell": [
+          8,
+          8
+        ],
+        "value": 2
+      },
+      "area_px": 186
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "cell",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "given_digit",
+      "is_thing": true,
+      "color": [
+        30,
+        90,
+        200
+      ]
+    }
+  ],
+  "seed": 1100138,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

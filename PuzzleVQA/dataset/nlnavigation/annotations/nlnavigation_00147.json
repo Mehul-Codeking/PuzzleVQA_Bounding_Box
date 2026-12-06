@@ -1,0 +1,237 @@
+{
+  "puzzle_id": "nlnavigation_00147",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Bakery",
+      "Bank",
+      "Church",
+      "Museum",
+      "Station"
+    ],
+    "edges": [
+      [
+        "Station",
+        "Bank",
+        "south"
+      ],
+      [
+        "Bank",
+        "Church",
+        "east"
+      ],
+      [
+        "Church",
+        "Bakery",
+        "south"
+      ],
+      [
+        "Station",
+        "Museum",
+        "west"
+      ]
+    ],
+    "positions": {
+      "Bakery": [
+        1,
+        2
+      ],
+      "Bank": [
+        0,
+        1
+      ],
+      "Church": [
+        1,
+        1
+      ],
+      "Museum": [
+        -1,
+        0
+      ],
+      "Station": [
+        0,
+        0
+      ]
+    },
+    "start": "Station",
+    "target": "Church",
+    "path": [
+      "Station",
+      "Bank",
+      "Church"
+    ],
+    "text": "Bank is south of Station.\nChurch is east of Bank.\nBakery is south of Church.\nMuseum is west of Station.\n\nStart: Station\nFind the nearest Church.",
+    "difficulty": "easy",
+    "seed": 1000146
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bakery",
+        "grid": [
+          1,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Church",
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        40,
+        101,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Station",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1000146,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

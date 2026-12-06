@@ -1,0 +1,116 @@
+\section{Splits and counts}
+\label{sec:splits}
+
+\subsection{How a split is populated}
+
+Samples per difficulty, per leaf. Each count is multiplied by three because
+every leaf holds an equal number of easy, medium and hard instances.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Leaf} & \textbf{train} & \textbf{val} & \textbf{test} \\
+\midrule
+\pth{clean/} & $1000\times3 = 3{,}000$ & $150\times3 = 450$ & $20\times3 = 60$ \\
+each of the other 18--22 leaves & $60\times3 = 180$ & $12\times3 = 36$ & $4\times3 = 12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+A task with a hand-drawn renderer therefore holds
+$3{,}000 + 22\times180 = 6{,}960$ training samples; one without holds
+$3{,}000 + 18\times180 = 6{,}240$.
+
+\subsection{Totals per task}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Task} & \textbf{Leaves} & \textbf{train} & \textbf{val} & \textbf{test} & \textbf{Total} \\
+\midrule
+chess          & 69 & 6{,}960 & 1{,}242 & 324 & 8{,}526 \\
+maze           & 69 & 6{,}960 & 1{,}242 & 324 & 8{,}526 \\
+minesweeper    & 69 & 6{,}960 & 1{,}242 & 324 & 8{,}526 \\
+nl-navigation  & 69 & 6{,}960 & 1{,}242 & 324 & 8{,}526 \\
+sudoku         & 69 & 6{,}960 & 1{,}242 & 324 & 8{,}526 \\
+trees \& tents & 69 & 6{,}960 & 1{,}242 & 324 & 8{,}526 \\
+skyscraper     & 69 & 6{,}959 & 1{,}241 & 324 & 8{,}524 \\
+aquarium       & 69 & 6{,}887 & 1{,}224 & 318 & 8{,}429 \\
+nonogram       & 57 & 6{,}240 & 1{,}098 & 276 & 7{,}614 \\
+star battle    & 57 & 6{,}240 & 1{,}098 & 276 & 7{,}614 \\
+tango          & 57 & 6{,}240 & 1{,}098 & 276 & 7{,}614 \\
+\midrule
+\textbf{Total} & \textbf{723} & \textbf{74{,}326} & \textbf{13{,}211} & \textbf{3{,}414} & \textbf{90{,}951} \\
+\bottomrule
+\end{tabular}
+\caption{Samples per task and split. $272{,}853$ files, $12.17$~GB
+(three files per sample: image, annotation, overlay).}
+\label{tab:counts}
+\end{table}
+
+\subsection{Why three tasks and two counts differ}
+
+Three deviations, each with a cause worth recording rather than smoothing over.
+
+\paragraph{Nonogram, star battle and tango have 57 leaves, not 69.}
+They have no hand-drawn renderer (\code{SUPPORTS\_SKETCH} is unset), so
+\code{build.py} \emph{refuses} a sketch style for them rather than silently
+emitting a clean image into a \pth{hand\_drawn/} folder. The absence is explicit.
+
+\paragraph{Aquarium is 97 samples short.}
+All of them in \pth{hand\_drawn/L2\_average} and \pth{L3\_bad}. The hand-drawn
+legibility gate (Section~\ref{sec:legibility}) rejected them because the
+sloppier skill levels drew region borders that merged two regions, which would
+have meant the image no longer depicted its own annotation. This is the gate
+doing its job.
+
+\paragraph{Skyscraper is 2 samples short.}
+Two easy boards duplicated a state appearing in a later split. A $5\times5$
+Latin square has only $161{,}280$ instances before clue filtering, and the
+generator's effective space is far smaller, so drawing $1{,}000$ train plus
+$150$ val boards produces collisions. Both offenders were removed from the
+earlier split; test was never touched.
+
+\subsection{Leaf inventory}
+
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Family} & \textbf{Leaves} & \textbf{Tasks} \\
+\midrule
+--              & \pth{clean} & 11 \\
+\pth{noise/}    & gaussian, shot, impulse, speckle & 11 \\
+\pth{blur/}     & gaussian, motion, defocus & 11 \\
+\pth{digital/}  & pixelate, jpeg, elastic, posterize & 11 \\
+\pth{geometric/}& rot180, tilt, flip\_v, perspective & 11 \\
+\pth{tone/}     & grayscale, low\_contrast, vignette & 11 \\
+\pth{hand\_drawn/} & L0\_professional, L1\_good, L2\_average, L3\_bad & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Leave-one-family-out folds}
+
+\pth{scripts/lofo.py} builds folds that hold out an entire corruption family, to
+test generalisation to an unseen \emph{kind} of degradation rather than an unseen
+severity. For held-out family $H$:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Role} & \textbf{Leaves} \\
+\midrule
+train         & \pth{train/clean} $+$ \pth{train/<f>/*} for every $f \neq H$ \\
+val           & \pth{val/clean} $+$ \pth{val/<f>/*} for every $f \neq H$ \\
+test\_heldout & \pth{test/<H>/*} \\
+test\_seen    & \pth{test/<f>/*} for $f \neq H$ \\
+test\_clean   & \pth{test/clean} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Validation deliberately uses only the training families; including $H$ would
+mean tuning on the test domain. Nothing is copied --- a fold is a list of folders
+recorded in \pth{folds/lofo.json} and walked on demand.

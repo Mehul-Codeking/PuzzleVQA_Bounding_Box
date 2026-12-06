@@ -1,0 +1,136 @@
+\section{Guarantees, verification and limitations}
+\label{sec:verification}
+
+\subsection{What is checked, and by what}
+
+\begin{center}
+\begin{tabular}{@{}p{4.6cm}p{5.0cm}p{4.6cm}@{}}
+\toprule
+\textbf{Property} & \textbf{Checked by} & \textbf{Result} \\
+\midrule
+Boxes match the drawn pixels & construction
+  (\code{fill\_boxes\_and\_areas}) & exact by definition \\
+\addlinespace
+Image depicts its own annotation & \code{decode\_state} round trip at
+  build time & failures rejected, never written \\
+\addlinespace
+Leaf pairing within a split & \pth{scripts/check\_pairing.py} &
+  \textbf{0 mismatches} over 33 task--split rows \\
+\addlinespace
+No puzzle state crosses a split & \pth{scripts/check\_pairing.py} &
+  \textbf{0} across all 11 tasks \\
+\addlinespace
+Chess split disjointness & disjoint pool shares by construction &
+  0 shared Lichess ids \\
+\addlinespace
+Solution uniqueness & \pth{solvers/} + \pth{solvers/audit.py} &
+  measured per instance; 0 solver bugs \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Solution uniqueness}
+\label{sec:uniqueness}
+
+Every generator builds its puzzle backwards from a solution, so every instance
+is \emph{satisfiable}. Uniqueness is a stronger and separate property: it is
+measured, never assumed.
+
+\pth{solvers/} holds a solution counter per task exposing
+\code{count\_solutions(state, cap=2)}. Counting stops at two, because the only
+question is unique-or-not; the true count of a loose nonogram is large and
+worthless. A solver that exhausts its node budget raises rather than returning a
+number it cannot stand behind, and those instances are treated exactly like
+non-unique ones.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Task} & \textbf{easy} & \textbf{medium} & \textbf{hard} \\
+\midrule
+aquarium       & 100\% & 100\% & 100\% \\
+nonogram       & 100\% & 100\% & 100\% \\
+skyscraper     & 92\%  & 92\%  & 100\% \\
+tango          & 92\%  & 92\%  & 100\% \\
+trees \& tents & 92\%  & 92\%  & 92\% \\
+star battle    & 75\%  & 67\%  & 75\% \\
+sudoku         & 67\%  & 0\%   & 0\% \\
+minesweeper    & 42\%  & 0\%   & 0\% \\
+\midrule
+chess          & \multicolumn{3}{c}{unique by construction (the line is asserted to end in mate)} \\
+maze           & \multicolumn{3}{c}{unique by construction (the path is BFS-verified)} \\
+\bottomrule
+\end{tabular}
+\caption{Fraction of instances whose \emph{visible} state determines a unique
+completion, after the \code{reveal\_frac} values in Table~\ref{tab:difficulty}
+were tuned against this measurement.}
+\label{tab:uniqueness}
+\end{table}
+
+\paragraph{Sudoku and minesweeper are honest exceptions.}
+Sudoku's givens come from its own generator rather than the shared reveal
+mechanism, so there is no \code{reveal\_frac} to raise. Minesweeper shows no
+total mine count, so any hidden cell touching no clue is unconstrained and even
+the frontier can hold a genuine $50/50$. These are properties of the puzzles,
+not defects of the pipeline, and consumers wanting determinate answers should
+gate on the audit rather than assume.
+
+\subsection{Known limitations}
+
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+
+\item \textbf{Three puzzles have no hand-drawn renderer.} Nonogram, star battle
+and tango have 57 leaves rather than 69. The absence is explicit --- a sketch
+style is refused rather than silently satisfied with a clean image.
+
+\item \textbf{Aquarium is 97 samples short}, all in \pth{L2\_average} and
+\pth{L3\_bad}, rejected by the legibility gate for merged region borders.
+
+\item \textbf{Skyscraper is 2 samples short}; two easy boards duplicated a state
+in a later split and were removed from the earlier one.
+
+\item \textbf{Two tasks' easy difficulty is near the limit of their state
+space.} A $5\times5$ star battle and a $4\times4$ skyscraper simply do not have
+$1{,}150$ distinct instances, which produced cross-split collisions. Both easy
+sizes were raised ($5\to6$ and $4\to5$) and the residue removed. The general fix
+is for procedural generators to declare their state-space size the way chess
+declares \code{pool\_capacity()}, so the builder clamps instead of silently
+repeating; that is not yet implemented.
+
+\item \textbf{Chess is all mate-in-3.} Difficulty varies by Lichess rating band
+at \emph{constant} reasoning depth, which is a controlled comparison but means
+``hard'' chess is not a deeper search than ``easy'' chess. Rating bands cannot
+fill a full build at mate-in-1: the $2000+$ band holds thirteen puzzles in
+total.
+
+\item \textbf{Chess positions are public.} The Lichess database is almost
+certainly inside the training corpus of current frontier models. This is
+irrelevant for perception and localization, which is what this half of the
+dataset is for, but it matters if the mate line is ever used to score reasoning.
+
+\item \textbf{Masks are not shipped.} Boxes and areas are in the annotations and
+are unaffected, but instance and panoptic segmentation targets are absent and
+\code{decode\_state} cannot be re-run in place. Both return on a rebuild.
+
+\item \textbf{No human baseline has been run.} Every check above derives from
+the same generator state that the annotation derives from, so none of them can
+detect an image a person cannot read --- most pertinently at
+\pth{hand\_drawn/L3\_bad}. A human study is the only instrument external to the
+pipeline, and until one exists the legibility of the sloppiest skill levels is
+assumed rather than demonstrated.
+
+\end{enumerate}
+
+\subsection{Reproducibility}
+
+Every sample is a deterministic function of \code{(task, split, index,
+difficulty, variant)}. The seed bases are fixed in \code{SPLIT\_SEED\_BASE} and
+are not overridable per leaf; the reveal draws from a separate RNG stream
+(\code{REVEAL\_SEED\_OFFSET}) so that adding or changing the given-state layer
+cannot perturb the underlying puzzles; and the chess pool permutation is fixed
+by \code{POOL\_SHUFFLE\_SEED}, so the train/val/test assignment of a Lichess
+puzzle is stable across runs.
+
+Rebuilding with the same code and sources reproduces the corpus byte for byte.

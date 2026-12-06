@@ -1,0 +1,742 @@
+{
+  "puzzle_id": "skyscraper_00150",
+  "task": "skyscraper",
+  "width": 378,
+  "height": 378,
+  "state": {
+    "n": 5,
+    "solution": [
+      [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      [
+        5,
+        4,
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      [
+        2,
+        3,
+        5,
+        1,
+        4
+      ],
+      [
+        4,
+        2,
+        3,
+        5,
+        1
+      ]
+    ],
+    "clues": {
+      "top": [
+        2,
+        1,
+        3,
+        2,
+        2
+      ],
+      "bottom": [
+        2,
+        4,
+        2,
+        1,
+        3
+      ],
+      "left": [
+        2,
+        1,
+        3,
+        3,
+        2
+      ],
+      "right": [
+        3,
+        4,
+        1,
+        2,
+        2
+      ]
+    },
+    "givens": [
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "value": 5
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "value": 4
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "value": 3
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "value": 3
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "value": 2
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "value": 3
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "value": 5
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "value": 4
+      }
+    ],
+    "reveal_frac": 0.35,
+    "difficulty": "easy",
+    "seed": 1000149
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        74,
+        17,
+        88,
+        36
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "side": "top",
+        "index": 0,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        74,
+        341,
+        88,
+        360
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "side": "bottom",
+        "index": 0,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o3",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        129,
+        17,
+        142,
+        36
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "side": "top",
+        "index": 1,
+        "value": 1
+      },
+      "area_px": 132
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        127,
+        341,
+        143,
+        360
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "side": "bottom",
+        "index": 1,
+        "value": 4
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o5",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        182,
+        17,
+        196,
+        36
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "side": "top",
+        "index": 2,
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o6",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        182,
+        341,
+        196,
+        360
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "side": "bottom",
+        "index": 2,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o7",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        236,
+        17,
+        250,
+        36
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "side": "top",
+        "index": 3,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o8",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        237,
+        341,
+        250,
+        360
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "side": "bottom",
+        "index": 3,
+        "value": 1
+      },
+      "area_px": 132
+    },
+    {
+      "id": "o9",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        290,
+        17,
+        304,
+        36
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "side": "top",
+        "index": 4,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o10",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        290,
+        341,
+        304,
+        360
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "side": "bottom",
+        "index": 4,
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o11",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        71,
+        34,
+        90
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "side": "left",
+        "index": 0,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o12",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        344,
+        71,
+        358,
+        90
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "side": "right",
+        "index": 0,
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o13",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        21,
+        125,
+        34,
+        144
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "side": "left",
+        "index": 1,
+        "value": 1
+      },
+      "area_px": 132
+    },
+    {
+      "id": "o14",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        343,
+        125,
+        359,
+        144
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "side": "right",
+        "index": 1,
+        "value": 4
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o15",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        179,
+        34,
+        198
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "side": "left",
+        "index": 2,
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o16",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        345,
+        179,
+        358,
+        198
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "side": "right",
+        "index": 2,
+        "value": 1
+      },
+      "area_px": 132
+    },
+    {
+      "id": "o17",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        233,
+        34,
+        252
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "side": "left",
+        "index": 3,
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o18",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        344,
+        233,
+        358,
+        252
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "side": "right",
+        "index": 3,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o19",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        20,
+        287,
+        34,
+        306
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "side": "left",
+        "index": 4,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o20",
+      "class_id": 3,
+      "class_name": "clue_digit",
+      "bbox": [
+        344,
+        287,
+        358,
+        306
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "side": "right",
+        "index": 4,
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o21",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        128,
+        71,
+        142,
+        90
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "cell": [
+          0,
+          1
+        ],
+        "value": 5
+      },
+      "area_px": 156
+    },
+    {
+      "id": "o22",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        127,
+        125,
+        143,
+        144
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "cell": [
+          1,
+          1
+        ],
+        "value": 4
+      },
+      "area_px": 166
+    },
+    {
+      "id": "o23",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        183,
+        125,
+        196,
+        144
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "cell": [
+          1,
+          2
+        ],
+        "value": 1
+      },
+      "area_px": 132
+    },
+    {
+      "id": "o24",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        236,
+        125,
+        250,
+        144
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "cell": [
+          1,
+          3
+        ],
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o25",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        74,
+        179,
+        88,
+        198
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "cell": [
+          2,
+          0
+        ],
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o26",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        236,
+        179,
+        250,
+        198
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "cell": [
+          2,
+          3
+        ],
+        "value": 2
+      },
+      "area_px": 149
+    },
+    {
+      "id": "o27",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        128,
+        233,
+        142,
+        252
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "cell": [
+          3,
+          1
+        ],
+        "value": 3
+      },
+      "area_px": 157
+    },
+    {
+      "id": "o28",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        182,
+        233,
+        196,
+        252
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "cell": [
+          3,
+          2
+        ],
+        "value": 5
+      },
+      "area_px": 156
+    },
+    {
+      "id": "o29",
+      "class_id": 4,
+      "class_name": "height_digit",
+      "bbox": [
+        73,
+        287,
+        89,
+        306
+      ],
+      "instance_id": 29,
+      "attrs": {
+        "cell": [
+          4,
+          0
+        ],
+        "value": 4
+      },
+      "area_px": 166
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "cell",
+      "is_thing": false,
+      "color": [
+        215,
+        230,
+        245
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "clue_digit",
+      "is_thing": true,
+      "color": [
+        200,
+        40,
+        40
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "height_digit",
+      "is_thing": true,
+      "color": [
+        30,
+        90,
+        200
+      ]
+    }
+  ],
+  "seed": 1000149,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

@@ -1,0 +1,1376 @@
+{
+  "puzzle_id": "minesweeper_00354",
+  "task": "minesweeper",
+  "width": 548,
+  "height": 548,
+  "state": {
+    "w": 12,
+    "h": 12,
+    "visible": [
+      [
+        1,
+        2,
+        -1,
+        1,
+        0,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        2,
+        0
+      ],
+      [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        4,
+        -1,
+        5,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        2,
+        -1,
+        4,
+        -1,
+        2
+      ],
+      [
+        -1,
+        -1,
+        3,
+        2,
+        -1,
+        -1,
+        0,
+        -1,
+        -1,
+        -1,
+        4,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        2,
+        -1,
+        2
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        0,
+        0,
+        -1,
+        -1,
+        3,
+        -1
+      ],
+      [
+        1,
+        1,
+        2,
+        -1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        2,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        2,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "counts": [
+      [
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        3,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        4,
+        0,
+        5,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        4,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        3,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        4,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        3,
+        3,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        3,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ]
+    ],
+    "mines": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "glyphs": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        6,
+        1
+      ],
+      [
+        1,
+        10,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        7,
+        4
+      ],
+      [
+        2,
+        9,
+        5
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        7,
+        2
+      ],
+      [
+        3,
+        9,
+        4
+      ],
+      [
+        3,
+        11,
+        2
+      ],
+      [
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        4,
+        10,
+        4
+      ],
+      [
+        5,
+        9,
+        2
+      ],
+      [
+        5,
+        11,
+        2
+      ],
+      [
+        6,
+        8,
+        1
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        7,
+        5,
+        1
+      ],
+      [
+        7,
+        10,
+        3
+      ],
+      [
+        8,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        8,
+        2,
+        2
+      ],
+      [
+        8,
+        5,
+        1
+      ],
+      [
+        8,
+        8,
+        1
+      ],
+      [
+        9,
+        0,
+        1
+      ],
+      [
+        9,
+        3,
+        1
+      ],
+      [
+        9,
+        6,
+        1
+      ],
+      [
+        9,
+        10,
+        2
+      ],
+      [
+        10,
+        0,
+        1
+      ],
+      [
+        10,
+        1,
+        1
+      ],
+      [
+        10,
+        2,
+        1
+      ],
+      [
+        10,
+        9,
+        2
+      ]
+    ],
+    "difficulty": "hard",
+    "seed": 1200019
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        23,
+        39,
+        41
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "cell": [
+          0,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o2",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        70,
+        23,
+        83,
+        41
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "cell": [
+          0,
+          1
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o3",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        159,
+        23,
+        171,
+        41
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "cell": [
+          0,
+          3
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o4",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        291,
+        23,
+        303,
+        41
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "cell": [
+          0,
+          6
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o5",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        466,
+        67,
+        479,
+        85
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "cell": [
+          1,
+          10
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o6",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        115,
+        111,
+        127,
+        129
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "cell": [
+          2,
+          2
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o7",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        333,
+        111,
+        348,
+        129
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          2,
+          7
+        ],
+        "value": 4
+      },
+      "area_px": 143
+    },
+    {
+      "id": "o8",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        422,
+        111,
+        435,
+        129
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cell": [
+          2,
+          9
+        ],
+        "value": 5
+      },
+      "area_px": 148
+    },
+    {
+      "id": "o9",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        155,
+        39,
+        173
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "cell": [
+          3,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o10",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        334,
+        155,
+        347,
+        173
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "cell": [
+          3,
+          7
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o11",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        421,
+        155,
+        436,
+        173
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "cell": [
+          3,
+          9
+        ],
+        "value": 4
+      },
+      "area_px": 143
+    },
+    {
+      "id": "o12",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        510,
+        155,
+        523,
+        173
+      ],
+      "instance_id": 12,
+      "attrs": {
+        "cell": [
+          3,
+          11
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o13",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        113,
+        199,
+        127,
+        217
+      ],
+      "instance_id": 13,
+      "attrs": {
+        "cell": [
+          4,
+          2
+        ],
+        "value": 3
+      },
+      "area_px": 140
+    },
+    {
+      "id": "o14",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        158,
+        199,
+        171,
+        217
+      ],
+      "instance_id": 14,
+      "attrs": {
+        "cell": [
+          4,
+          3
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o15",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        465,
+        199,
+        480,
+        217
+      ],
+      "instance_id": 15,
+      "attrs": {
+        "cell": [
+          4,
+          10
+        ],
+        "value": 4
+      },
+      "area_px": 143
+    },
+    {
+      "id": "o16",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        422,
+        243,
+        435,
+        261
+      ],
+      "instance_id": 16,
+      "attrs": {
+        "cell": [
+          5,
+          9
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o17",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        510,
+        243,
+        523,
+        261
+      ],
+      "instance_id": 17,
+      "attrs": {
+        "cell": [
+          5,
+          11
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o18",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        379,
+        287,
+        391,
+        305
+      ],
+      "instance_id": 18,
+      "attrs": {
+        "cell": [
+          6,
+          8
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o19",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        71,
+        331,
+        83,
+        349
+      ],
+      "instance_id": 19,
+      "attrs": {
+        "cell": [
+          7,
+          1
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o20",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        247,
+        331,
+        259,
+        349
+      ],
+      "instance_id": 20,
+      "attrs": {
+        "cell": [
+          7,
+          5
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o21",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        465,
+        331,
+        479,
+        349
+      ],
+      "instance_id": 21,
+      "attrs": {
+        "cell": [
+          7,
+          10
+        ],
+        "value": 3
+      },
+      "area_px": 140
+    },
+    {
+      "id": "o22",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        375,
+        39,
+        393
+      ],
+      "instance_id": 22,
+      "attrs": {
+        "cell": [
+          8,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o23",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        71,
+        375,
+        83,
+        393
+      ],
+      "instance_id": 23,
+      "attrs": {
+        "cell": [
+          8,
+          1
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o24",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        114,
+        375,
+        127,
+        393
+      ],
+      "instance_id": 24,
+      "attrs": {
+        "cell": [
+          8,
+          2
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o25",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        247,
+        375,
+        259,
+        393
+      ],
+      "instance_id": 25,
+      "attrs": {
+        "cell": [
+          8,
+          5
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o26",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        379,
+        375,
+        391,
+        393
+      ],
+      "instance_id": 26,
+      "attrs": {
+        "cell": [
+          8,
+          8
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o27",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        419,
+        39,
+        437
+      ],
+      "instance_id": 27,
+      "attrs": {
+        "cell": [
+          9,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o28",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        159,
+        419,
+        171,
+        437
+      ],
+      "instance_id": 28,
+      "attrs": {
+        "cell": [
+          9,
+          3
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o29",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        291,
+        419,
+        303,
+        437
+      ],
+      "instance_id": 29,
+      "attrs": {
+        "cell": [
+          9,
+          6
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o30",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        466,
+        419,
+        479,
+        437
+      ],
+      "instance_id": 30,
+      "attrs": {
+        "cell": [
+          9,
+          10
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    },
+    {
+      "id": "o31",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        27,
+        463,
+        39,
+        481
+      ],
+      "instance_id": 31,
+      "attrs": {
+        "cell": [
+          10,
+          0
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o32",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        71,
+        463,
+        83,
+        481
+      ],
+      "instance_id": 32,
+      "attrs": {
+        "cell": [
+          10,
+          1
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o33",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        115,
+        463,
+        127,
+        481
+      ],
+      "instance_id": 33,
+      "attrs": {
+        "cell": [
+          10,
+          2
+        ],
+        "value": 1
+      },
+      "area_px": 109
+    },
+    {
+      "id": "o34",
+      "class_id": 4,
+      "class_name": "number_glyph",
+      "bbox": [
+        422,
+        463,
+        435,
+        481
+      ],
+      "instance_id": 34,
+      "attrs": {
+        "cell": [
+          10,
+          9
+        ],
+        "value": 2
+      },
+      "area_px": 137
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "hidden_cell",
+      "is_thing": false,
+      "color": [
+        150,
+        150,
+        150
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "revealed_cell",
+      "is_thing": false,
+      "color": [
+        225,
+        225,
+        225
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "number_glyph",
+      "is_thing": true,
+      "color": [
+        200,
+        30,
+        30
+      ]
+    }
+  ],
+  "seed": 1200019,
+  "render_style": "clean",
+  "difficulty": "hard",
+  "perturbation": "clean"
+}

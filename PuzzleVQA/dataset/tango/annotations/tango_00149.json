@@ -1,0 +1,474 @@
+{
+  "puzzle_id": "tango_00149",
+  "task": "tango",
+  "width": 324,
+  "height": 324,
+  "state": {
+    "n": 4,
+    "solution": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "edges": [
+      {
+        "cells": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "kind": "eq",
+        "orientation": "v"
+      },
+      {
+        "cells": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "v"
+      },
+      {
+        "cells": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "v"
+      },
+      {
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "kind": "neq",
+        "orientation": "h"
+      }
+    ],
+    "givens": [
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          2,
+          2
+        ],
+        "value": 1
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "value": 0
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "value": 1
+      }
+    ],
+    "reveal_frac": 0.45,
+    "n_edges": 4,
+    "difficulty": "easy",
+    "seed": 1000148
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        173,
+        65,
+        201,
+        97
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "cell": [
+          0,
+          2
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 345
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        118,
+        118,
+        151,
+        153
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "cell": [
+          1,
+          1
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 515
+    },
+    {
+      "id": "o3",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        119,
+        173,
+        147,
+        206
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "cell": [
+          2,
+          1
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        172,
+        172,
+        207,
+        207
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "cell": [
+          2,
+          2
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o5",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        227,
+        173,
+        255,
+        206
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "cell": [
+          2,
+          3
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o6",
+      "class_id": 4,
+      "class_name": "moon",
+      "bbox": [
+        119,
+        227,
+        147,
+        260
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "cell": [
+          3,
+          1
+        ],
+        "symbol": "moon"
+      },
+      "area_px": 354
+    },
+    {
+      "id": "o7",
+      "class_id": 3,
+      "class_name": "sun",
+      "bbox": [
+        226,
+        226,
+        261,
+        261
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "cell": [
+          3,
+          3
+        ],
+        "symbol": "sun"
+      },
+      "area_px": 525
+    },
+    {
+      "id": "o8",
+      "class_id": 5,
+      "class_name": "eq_sign",
+      "bbox": [
+        181,
+        104,
+        197,
+        113
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "cells": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "orientation": "v",
+        "kind": "eq"
+      },
+      "area_px": 96
+    },
+    {
+      "id": "o9",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        236,
+        103,
+        251,
+        117
+      ],
+      "instance_id": 9,
+      "attrs": {
+        "cells": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "orientation": "v",
+        "kind": "neq"
+      },
+      "area_px": 126
+    },
+    {
+      "id": "o10",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        74,
+        157,
+        89,
+        171
+      ],
+      "instance_id": 10,
+      "attrs": {
+        "cells": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "orientation": "v",
+        "kind": "neq"
+      },
+      "area_px": 126
+    },
+    {
+      "id": "o11",
+      "class_id": 6,
+      "class_name": "neq_sign",
+      "bbox": [
+        155,
+        130,
+        170,
+        144
+      ],
+      "instance_id": 11,
+      "attrs": {
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "orientation": "h",
+        "kind": "neq"
+      },
+      "area_px": 126
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "cell",
+      "is_thing": false,
+      "color": [
+        252,
+        248,
+        238
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "grid_line",
+      "is_thing": false,
+      "color": [
+        120,
+        110,
+        95
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "sun",
+      "is_thing": true,
+      "color": [
+        240,
+        170,
+        20
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "moon",
+      "is_thing": true,
+      "color": [
+        70,
+        90,
+        170
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "eq_sign",
+      "is_thing": true,
+      "color": [
+        40,
+        140,
+        90
+      ]
+    },
+    {
+      "class_id": 6,
+      "name": "neq_sign",
+      "is_thing": true,
+      "color": [
+        190,
+        50,
+        60
+      ]
+    }
+  ],
+  "seed": 1000148,
+  "render_style": "clean",
+  "difficulty": "easy",
+  "perturbation": "clean"
+}

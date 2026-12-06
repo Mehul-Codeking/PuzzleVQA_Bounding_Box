@@ -1,0 +1,116 @@
+# minesweeper question templates (grid, smallest 6x6; objects: hidden cells, revealed cells, number glyphs 1-8).
+#
+# Five templates, one per question type:
+#   q1 existence (one object)   q2 existence (two objects)   q3 above / below
+#   q4 adjacent                 q5 location (the puzzle's notation)
+#
+# Every top-level key is a template id. `question` holds {slots}.
+#   * independent slots: each slot has its own list (no repeated values); the
+#     questions are EVERY combination, taken in the order the slots appear in the
+#     question  (e.g. color x piece -> white queen, white rook, ..., black pawn).
+#   * slots that must go together (two objects, a cell = row + column): one
+#     `combos` list; each row fills the slots in the order they appear in the question.
+# `questions` is that expansion written out.
+#
+#   options        the answer space
+#   answer_format  exact answer string(s); alternatives separated by " | "
+#                  boxes are <box> x, y, w, h </box>: pixels, (x, y) = top-left corner
+#
+# Rows/columns count from 1, top-to-bottom and left-to-right. A question whose
+# object is not on a given board is answered "No" (existence) or skipped
+# (relation/geometric/notation need the objects present exactly once).
+# "leftmost/topmost X" ties are skipped too.
+
+q1:
+  category: existence
+  level: 1
+  question: "Is there a {number} on the grid?"
+  number: [1, 2, 3, 4, 5, 6]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box>, <box> x, y, w, h </box>, ... (every match) | No"
+  questions:
+    - "Is there a 1 on the grid?"
+    - "Is there a 2 on the grid?"
+    - "Is there a 3 on the grid?"
+    - "Is there a 4 on the grid?"
+    - "Is there a 5 on the grid?"
+    - "Is there a 6 on the grid?"
+
+q2:
+  category: existence
+  level: 2
+  question: "Is there a {number1} and a {number2} on the grid?"
+  combos:            # each row = [number1, number2]
+    - [1, 2]
+    - [1, 3]
+    - [2, 3]
+    - [2, 4]
+    - [3, 5]
+    - [4, 6]
+  options: ["both", "only first", "only second", "neither"]
+  answer_format: "Yes, {first}: <box> x, y, w, h </box>, ... . {second}: <box> x, y, w, h </box>, ... . | No, only the {first} is present: <box> x, y, w, h </box>, ... . | No, only the {second} is present: <box> x, y, w, h </box>, ... . | No."
+  questions:
+    - "Is there a 1 and a 2 on the grid?"
+    - "Is there a 1 and a 3 on the grid?"
+    - "Is there a 2 and a 3 on the grid?"
+    - "Is there a 2 and a 4 on the grid?"
+    - "Is there a 3 and a 5 on the grid?"
+    - "Is there a 4 and a 6 on the grid?"
+
+q3:
+  category: relation
+  level: 2
+  question: "Is the leftmost {number1} above or below the leftmost {number2}?"
+  combos:            # each row = [number1, number2]
+    - [1, 2]
+    - [1, 3]
+    - [2, 3]
+    - [2, 4]
+    - [3, 4]
+    - [1, 4]
+  options: ["Above", "Below"]
+  answer_format: "Above | Below"
+  questions:
+    - "Is the leftmost 1 above or below the leftmost 2?"
+    - "Is the leftmost 1 above or below the leftmost 3?"
+    - "Is the leftmost 2 above or below the leftmost 3?"
+    - "Is the leftmost 2 above or below the leftmost 4?"
+    - "Is the leftmost 3 above or below the leftmost 4?"
+    - "Is the leftmost 1 above or below the leftmost 4?"
+
+q4:
+  category: geometric
+  level: 2
+  question: "Are the leftmost {number1} and the leftmost {number2} in adjacent cells?"
+  combos:            # each row = [number1, number2]
+    - [1, 2]
+    - [1, 3]
+    - [2, 3]
+    - [2, 4]
+    - [3, 4]
+    - [1, 4]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> <box> x, y, w, h </box> | No, <box> x, y, w, h </box> <box> x, y, w, h </box>"
+  questions:
+    - "Are the leftmost 1 and the leftmost 2 in adjacent cells?"
+    - "Are the leftmost 1 and the leftmost 3 in adjacent cells?"
+    - "Are the leftmost 2 and the leftmost 3 in adjacent cells?"
+    - "Are the leftmost 2 and the leftmost 4 in adjacent cells?"
+    - "Are the leftmost 3 and the leftmost 4 in adjacent cells?"
+    - "Are the leftmost 1 and the leftmost 4 in adjacent cells?"
+
+q5:
+  category: notation
+  level: 3
+  question: "Where is the {extreme} {number}? Give its row and column number."
+  extreme: ["leftmost", "rightmost"]
+  number: [1, 2, 3]
+  options: ["<row, column>"]
+  answer_format: "Row <r>, column <c>. <box> x, y, w, h </box>"
+  questions:
+    - "Where is the leftmost 1? Give its row and column number."
+    - "Where is the leftmost 2? Give its row and column number."
+    - "Where is the leftmost 3? Give its row and column number."
+    - "Where is the rightmost 1? Give its row and column number."
+    - "Where is the rightmost 2? Give its row and column number."
+    - "Where is the rightmost 3? Give its row and column number."

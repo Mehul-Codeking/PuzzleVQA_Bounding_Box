@@ -1,0 +1,112 @@
+# tango question templates (grid, smallest 4x4; objects: suns, moons, = and x signs between cells).
+#
+# Five templates, one per question type:
+#   q1 existence (one object)   q2 existence (two objects)   q3 above / below
+#   q4 adjacent                 q5 location (the puzzle's notation)
+#
+# Every top-level key is a template id. `question` holds {slots}.
+#   * independent slots: each slot has its own list (no repeated values); the
+#     questions are EVERY combination, taken in the order the slots appear in the
+#     question  (e.g. color x piece -> white queen, white rook, ..., black pawn).
+#   * slots that must go together (two objects, a cell = row + column): one
+#     `combos` list; each row fills the slots in the order they appear in the question.
+# `questions` is that expansion written out.
+#
+#   options        the answer space
+#   answer_format  exact answer string(s); alternatives separated by " | "
+#                  boxes are <box> x, y, w, h </box>: pixels, (x, y) = top-left corner
+#
+# Rows/columns count from 1, top-to-bottom and left-to-right. A question whose
+# object is not on a given board is answered "No" (existence) or skipped
+# (relation/geometric/notation need the objects present exactly once).
+# "leftmost/topmost X" ties are skipped too.
+
+q1:
+  category: existence
+  level: 1
+  question: "Is there a sun in {line} {index}?"
+  line: ["row", "column"]
+  index: [1, 2, 3]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box>, <box> x, y, w, h </box>, ... (every match) | No"
+  questions:
+    - "Is there a sun in row 1?"
+    - "Is there a sun in row 2?"
+    - "Is there a sun in row 3?"
+    - "Is there a sun in column 1?"
+    - "Is there a sun in column 2?"
+    - "Is there a sun in column 3?"
+
+q2:
+  category: existence
+  level: 2
+  question: "Is there a sun and a moon in {line} {index}?"
+  line: ["row", "column"]
+  index: [2, 3, 4]
+  options: ["both", "only first", "only second", "neither"]
+  answer_format: "Yes, {first}: <box> x, y, w, h </box>, ... . {second}: <box> x, y, w, h </box>, ... . | No, only the {first} is present: <box> x, y, w, h </box>, ... . | No, only the {second} is present: <box> x, y, w, h </box>, ... . | No."
+  questions:
+    - "Is there a sun and a moon in row 2?"
+    - "Is there a sun and a moon in row 3?"
+    - "Is there a sun and a moon in row 4?"
+    - "Is there a sun and a moon in column 2?"
+    - "Is there a sun and a moon in column 3?"
+    - "Is there a sun and a moon in column 4?"
+
+q3:
+  category: relation
+  level: 2
+  question: "Is the {object1} above or below the {object2}?"
+  combos:            # each row = [object1, object2]
+    - ["leftmost sun", "leftmost moon"]
+    - ["rightmost sun", "rightmost moon"]
+    - ["leftmost moon", "rightmost sun"]
+    - ["rightmost moon", "leftmost sun"]
+    - ["leftmost sun", "rightmost sun"]
+    - ["leftmost moon", "rightmost moon"]
+  options: ["Above", "Below"]
+  answer_format: "Above | Below"
+  questions:
+    - "Is the leftmost sun above or below the leftmost moon?"
+    - "Is the rightmost sun above or below the rightmost moon?"
+    - "Is the leftmost moon above or below the rightmost sun?"
+    - "Is the rightmost moon above or below the leftmost sun?"
+    - "Is the leftmost sun above or below the rightmost sun?"
+    - "Is the leftmost moon above or below the rightmost moon?"
+
+q4:
+  category: geometric
+  level: 2
+  question: "Are the {object1} and the {object2} in adjacent cells?"
+  combos:            # each row = [object1, object2]
+    - ["topmost sun", "topmost moon"]
+    - ["bottommost sun", "bottommost moon"]
+    - ["topmost sun", "bottommost moon"]
+    - ["bottommost sun", "topmost moon"]
+    - ["topmost sun", "bottommost sun"]
+    - ["topmost moon", "bottommost moon"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> <box> x, y, w, h </box> | No, <box> x, y, w, h </box> <box> x, y, w, h </box>"
+  questions:
+    - "Are the topmost sun and the topmost moon in adjacent cells?"
+    - "Are the bottommost sun and the bottommost moon in adjacent cells?"
+    - "Are the topmost sun and the bottommost moon in adjacent cells?"
+    - "Are the bottommost sun and the topmost moon in adjacent cells?"
+    - "Are the topmost sun and the bottommost sun in adjacent cells?"
+    - "Are the topmost moon and the bottommost moon in adjacent cells?"
+
+q5:
+  category: notation
+  level: 3
+  question: "Where is the {extreme} {symbol}? Give its row and column number."
+  extreme: ["leftmost", "rightmost", "topmost"]
+  symbol: ["sun", "moon"]
+  options: ["<row, column>"]
+  answer_format: "Row <r>, column <c>. <box> x, y, w, h </box>"
+  questions:
+    - "Where is the leftmost sun? Give its row and column number."
+    - "Where is the leftmost moon? Give its row and column number."
+    - "Where is the rightmost sun? Give its row and column number."
+    - "Where is the rightmost moon? Give its row and column number."
+    - "Where is the topmost sun? Give its row and column number."
+    - "Where is the topmost moon? Give its row and column number."

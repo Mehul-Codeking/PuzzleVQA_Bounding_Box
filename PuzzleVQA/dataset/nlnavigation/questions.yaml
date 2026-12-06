@@ -1,0 +1,121 @@
+# nlnavigation question templates (map of named landmarks joined by roads; objects: landmarks, start, target, roads).
+#
+# Five templates, one per question type:
+#   q1 existence (one object)   q2 existence (two objects)   q3 above / below
+#   q4 adjacent                 q5 location (the puzzle's notation)
+#
+# Every top-level key is a template id. `question` holds {slots}.
+#   * independent slots: each slot has its own list (no repeated values); the
+#     questions are EVERY combination, taken in the order the slots appear in the
+#     question  (e.g. color x piece -> white queen, white rook, ..., black pawn).
+#   * slots that must go together (two objects, a cell = row + column): one
+#     `combos` list; each row fills the slots in the order they appear in the question.
+# `questions` is that expansion written out.
+#
+#   options        the answer space
+#   answer_format  exact answer string(s); alternatives separated by " | "
+#                  boxes are <box> x, y, w, h </box>: pixels, (x, y) = top-left corner
+#
+# Rows/columns count from 1, top-to-bottom and left-to-right. A question whose
+# object is not on a given board is answered "No" (existence) or skipped
+# (relation/geometric/notation need the objects present exactly once).
+# "leftmost/topmost X" ties are skipped too.
+
+q1:
+  category: existence
+  level: 1
+  question: "Is there a {landmark} on the map?"
+  landmark: ["Library", "Museum", "Cafe", "Hospital", "Park", "School"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> | No"
+  questions:
+    - "Is there a Library on the map?"
+    - "Is there a Museum on the map?"
+    - "Is there a Cafe on the map?"
+    - "Is there a Hospital on the map?"
+    - "Is there a Park on the map?"
+    - "Is there a School on the map?"
+
+q2:
+  category: existence
+  level: 2
+  question: "Are there a {landmark1} and a {landmark2} on the map?"
+  combos:            # each row = [landmark1, landmark2]
+    - ["Library", "Cafe"]
+    - ["Museum", "Hospital"]
+    - ["Park", "Bakery"]
+    - ["School", "Bank"]
+    - ["Bakery", "Church"]
+    - ["Bank", "Market"]
+  options: ["both", "only first", "only second", "neither"]
+  answer_format: "Yes, {first}: <box> x, y, w, h </box>, ... . {second}: <box> x, y, w, h </box>, ... . | No, only the {first} is present: <box> x, y, w, h </box>, ... . | No, only the {second} is present: <box> x, y, w, h </box>, ... . | No."
+  questions:
+    - "Are there a Library and a Cafe on the map?"
+    - "Are there a Museum and a Hospital on the map?"
+    - "Are there a Park and a Bakery on the map?"
+    - "Are there a School and a Bank on the map?"
+    - "Are there a Bakery and a Church on the map?"
+    - "Are there a Bank and a Market on the map?"
+
+q3:
+  category: relation
+  level: 2
+  question: "Is the {landmark1} north or south of the {landmark2}?"
+  combos:            # each row = [landmark1, landmark2]
+    - ["Library", "Museum"]
+    - ["Cafe", "Hospital"]
+    - ["Park", "School"]
+    - ["Bakery", "Bank"]
+    - ["Church", "Market"]
+    - ["Library", "Park"]
+  options: ["North", "South"]
+  answer_format: "North | South"
+  questions:
+    - "Is the Library north or south of the Museum?"
+    - "Is the Cafe north or south of the Hospital?"
+    - "Is the Park north or south of the School?"
+    - "Is the Bakery north or south of the Bank?"
+    - "Is the Church north or south of the Market?"
+    - "Is the Library north or south of the Park?"
+
+q4:
+  category: relation
+  level: 2
+  question: "Is the {landmark1} east or west of the {landmark2}?"
+  combos:            # each row = [landmark1, landmark2]
+    - ["Hospital", "Library"]
+    - ["School", "Museum"]
+    - ["Bank", "Cafe"]
+    - ["Market", "Park"]
+    - ["Church", "School"]
+    - ["Bakery", "Hospital"]
+  options: ["East", "West"]
+  answer_format: "East | West"
+  questions:
+    - "Is the Hospital east or west of the Library?"
+    - "Is the School east or west of the Museum?"
+    - "Is the Bank east or west of the Cafe?"
+    - "Is the Market east or west of the Park?"
+    - "Is the Church east or west of the School?"
+    - "Is the Bakery east or west of the Hospital?"
+
+q5:
+  category: geometric
+  level: 2
+  question: "Is there a road directly connecting the {landmark1} and the {landmark2}?"
+  combos:            # each row = [landmark1, landmark2]
+    - ["Library", "Museum"]
+    - ["Cafe", "Hospital"]
+    - ["Park", "School"]
+    - ["Bakery", "Bank"]
+    - ["Church", "Market"]
+    - ["Museum", "Cafe"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> <box> x, y, w, h </box> | No, <box> x, y, w, h </box> <box> x, y, w, h </box>"
+  questions:
+    - "Is there a road directly connecting the Library and the Museum?"
+    - "Is there a road directly connecting the Cafe and the Hospital?"
+    - "Is there a road directly connecting the Park and the School?"
+    - "Is there a road directly connecting the Bakery and the Bank?"
+    - "Is there a road directly connecting the Church and the Market?"
+    - "Is there a road directly connecting the Museum and the Cafe?"

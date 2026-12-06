@@ -1,0 +1,327 @@
+{
+  "puzzle_id": "nlnavigation_00202",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Bank",
+      "Cafe",
+      "Church",
+      "Garden",
+      "Library",
+      "Market",
+      "Station",
+      "Theatre"
+    ],
+    "edges": [
+      [
+        "Cafe",
+        "Library",
+        "north"
+      ],
+      [
+        "Library",
+        "Station",
+        "west"
+      ],
+      [
+        "Library",
+        "Theatre",
+        "north"
+      ],
+      [
+        "Station",
+        "Garden",
+        "west"
+      ],
+      [
+        "Station",
+        "Market",
+        "north"
+      ],
+      [
+        "Garden",
+        "Church",
+        "north"
+      ],
+      [
+        "Station",
+        "Bank",
+        "south"
+      ]
+    ],
+    "positions": {
+      "Bank": [
+        -1,
+        0
+      ],
+      "Cafe": [
+        0,
+        0
+      ],
+      "Church": [
+        -2,
+        -2
+      ],
+      "Garden": [
+        -2,
+        -1
+      ],
+      "Library": [
+        0,
+        -1
+      ],
+      "Market": [
+        -1,
+        -2
+      ],
+      "Station": [
+        -1,
+        -1
+      ],
+      "Theatre": [
+        0,
+        -2
+      ]
+    },
+    "start": "Cafe",
+    "target": "Station",
+    "path": [
+      "Cafe",
+      "Library",
+      "Station"
+    ],
+    "text": "Library is north of Cafe.\nStation is west of Library.\nTheatre is north of Library.\nGarden is west of Station.\nMarket is north of Station.\nChurch is north of Garden.\nBank is south of Station.\n\nStart: Cafe\nFind the nearest Station.",
+    "difficulty": "medium",
+    "seed": 1100034
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bank",
+        "grid": [
+          -1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Cafe",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        40,
+        101,
+        101
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Church",
+        "grid": [
+          -2,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        160,
+        101,
+        221
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          -2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Library",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          -1,
+          -2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Station",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "Theatre",
+        "grid": [
+          0,
+          -2
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1100034,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

@@ -1,0 +1,327 @@
+{
+  "puzzle_id": "nlnavigation_00322",
+  "task": "nlnavigation",
+  "width": 620,
+  "height": 380,
+  "state": {
+    "landmarks": [
+      "Bridge",
+      "Church",
+      "Garden",
+      "Hospital",
+      "Museum",
+      "Stadium",
+      "Station",
+      "Theatre"
+    ],
+    "edges": [
+      [
+        "Bridge",
+        "Garden",
+        "east"
+      ],
+      [
+        "Bridge",
+        "Stadium",
+        "north"
+      ],
+      [
+        "Stadium",
+        "Museum",
+        "east"
+      ],
+      [
+        "Stadium",
+        "Station",
+        "west"
+      ],
+      [
+        "Station",
+        "Hospital",
+        "west"
+      ],
+      [
+        "Museum",
+        "Theatre",
+        "east"
+      ],
+      [
+        "Garden",
+        "Church",
+        "south"
+      ]
+    ],
+    "positions": {
+      "Bridge": [
+        0,
+        0
+      ],
+      "Church": [
+        1,
+        1
+      ],
+      "Garden": [
+        1,
+        0
+      ],
+      "Hospital": [
+        -2,
+        -1
+      ],
+      "Museum": [
+        1,
+        -1
+      ],
+      "Stadium": [
+        0,
+        -1
+      ],
+      "Station": [
+        -1,
+        -1
+      ],
+      "Theatre": [
+        2,
+        -1
+      ]
+    },
+    "start": "Bridge",
+    "target": "Station",
+    "path": [
+      "Bridge",
+      "Stadium",
+      "Station"
+    ],
+    "text": "Garden is east of Bridge.\nStadium is north of Bridge.\nMuseum is east of Stadium.\nStation is west of Stadium.\nHospital is west of Station.\nTheatre is east of Museum.\nChurch is south of Garden.\n\nStart: Bridge\nFind the nearest Station.",
+    "difficulty": "medium",
+    "seed": 1100154
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        280,
+        160,
+        341,
+        221
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bridge",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        280,
+        461,
+        341
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Church",
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        160,
+        461,
+        221
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        40,
+        101,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Hospital",
+        "grid": [
+          -2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        400,
+        40,
+        461,
+        101
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Stadium",
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Station",
+        "grid": [
+          -1,
+          -1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        520,
+        40,
+        581,
+        101
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "Theatre",
+        "grid": [
+          2,
+          -1
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1100154,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

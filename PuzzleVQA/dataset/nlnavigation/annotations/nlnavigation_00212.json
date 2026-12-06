@@ -1,0 +1,327 @@
+{
+  "puzzle_id": "nlnavigation_00212",
+  "task": "nlnavigation",
+  "width": 380,
+  "height": 620,
+  "state": {
+    "landmarks": [
+      "Bridge",
+      "Cafe",
+      "Church",
+      "Garden",
+      "Hospital",
+      "Market",
+      "Museum",
+      "Park"
+    ],
+    "edges": [
+      [
+        "Garden",
+        "Hospital",
+        "south"
+      ],
+      [
+        "Hospital",
+        "Cafe",
+        "south"
+      ],
+      [
+        "Garden",
+        "Park",
+        "east"
+      ],
+      [
+        "Cafe",
+        "Museum",
+        "south"
+      ],
+      [
+        "Cafe",
+        "Bridge",
+        "east"
+      ],
+      [
+        "Museum",
+        "Church",
+        "west"
+      ],
+      [
+        "Museum",
+        "Market",
+        "south"
+      ]
+    ],
+    "positions": {
+      "Bridge": [
+        1,
+        2
+      ],
+      "Cafe": [
+        0,
+        2
+      ],
+      "Church": [
+        -1,
+        3
+      ],
+      "Garden": [
+        0,
+        0
+      ],
+      "Hospital": [
+        0,
+        1
+      ],
+      "Market": [
+        0,
+        4
+      ],
+      "Museum": [
+        0,
+        3
+      ],
+      "Park": [
+        1,
+        0
+      ]
+    },
+    "start": "Garden",
+    "target": "Cafe",
+    "path": [
+      "Garden",
+      "Hospital",
+      "Cafe"
+    ],
+    "text": "Hospital is south of Garden.\nCafe is south of Hospital.\nPark is east of Garden.\nMuseum is south of Cafe.\nBridge is east of Cafe.\nChurch is west of Museum.\nMarket is south of Museum.\n\nStart: Garden\nFind the nearest Cafe.",
+    "difficulty": "medium",
+    "seed": 1100044
+  },
+  "objects": [
+    {
+      "id": "o1",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        280,
+        341,
+        341
+      ],
+      "instance_id": 1,
+      "attrs": {
+        "landmark": "Bridge",
+        "grid": [
+          1,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o2",
+      "class_id": 4,
+      "class_name": "target_node",
+      "bbox": [
+        160,
+        280,
+        221,
+        341
+      ],
+      "instance_id": 2,
+      "attrs": {
+        "landmark": "Cafe",
+        "grid": [
+          0,
+          2
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o3",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        40,
+        400,
+        101,
+        461
+      ],
+      "instance_id": 3,
+      "attrs": {
+        "landmark": "Church",
+        "grid": [
+          -1,
+          3
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o4",
+      "class_id": 3,
+      "class_name": "start_node",
+      "bbox": [
+        160,
+        40,
+        221,
+        101
+      ],
+      "instance_id": 4,
+      "attrs": {
+        "landmark": "Garden",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o5",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        160,
+        221,
+        221
+      ],
+      "instance_id": 5,
+      "attrs": {
+        "landmark": "Hospital",
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o6",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        520,
+        221,
+        581
+      ],
+      "instance_id": 6,
+      "attrs": {
+        "landmark": "Market",
+        "grid": [
+          0,
+          4
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o7",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        160,
+        400,
+        221,
+        461
+      ],
+      "instance_id": 7,
+      "attrs": {
+        "landmark": "Museum",
+        "grid": [
+          0,
+          3
+        ]
+      },
+      "area_px": 2821
+    },
+    {
+      "id": "o8",
+      "class_id": 2,
+      "class_name": "node",
+      "bbox": [
+        280,
+        40,
+        341,
+        101
+      ],
+      "instance_id": 8,
+      "attrs": {
+        "landmark": "Park",
+        "grid": [
+          1,
+          0
+        ]
+      },
+      "area_px": 2821
+    }
+  ],
+  "classes": [
+    {
+      "class_id": 0,
+      "name": "background",
+      "is_thing": false,
+      "color": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "class_id": 1,
+      "name": "edge",
+      "is_thing": false,
+      "color": [
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "class_id": 2,
+      "name": "node",
+      "is_thing": true,
+      "color": [
+        120,
+        130,
+        200
+      ]
+    },
+    {
+      "class_id": 3,
+      "name": "start_node",
+      "is_thing": true,
+      "color": [
+        30,
+        190,
+        100
+      ]
+    },
+    {
+      "class_id": 4,
+      "name": "target_node",
+      "is_thing": true,
+      "color": [
+        230,
+        60,
+        60
+      ]
+    },
+    {
+      "class_id": 5,
+      "name": "label_text",
+      "is_thing": false,
+      "color": [
+        40,
+        40,
+        40
+      ]
+    }
+  ],
+  "seed": 1100044,
+  "render_style": "clean",
+  "difficulty": "medium",
+  "perturbation": "clean"
+}

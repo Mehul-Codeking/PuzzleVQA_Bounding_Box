@@ -1,0 +1,287 @@
+\section{Perturbations}
+\label{sec:perturbations}
+
+Eighteen transforms in five families, implemented in
+\pth{perturbations/transforms.py} using only NumPy and Pillow. Each has the
+signature
+
+\begin{center}
+\code{f(image, label, **params, rng) -> (image, label)}
+\end{center}
+
+Photometric transforms return the label untouched, because objects do not move.
+Geometric transforms warp the label alongside the image with
+\textbf{nearest-neighbour} sampling so class and instance ids stay discrete, and
+boxes are re-derived afterwards.
+
+Let $I \in [0,255]^{H\times W\times 3}$ be the image and $x = I/255$ its
+normalised form.
+
+\subsection{Noise}
+
+\paragraph{Gaussian noise.} Additive i.i.d. normal noise:
+\[ I' = \mathrm{clip}\!\left(I + \mathcal{N}(0,\sigma^2)\right), \qquad \sigma \in \{8,\,18,\,32\} \]
+
+\begin{lstlisting}
+def gaussian_noise(image, label, sigma=18, rng=None):
+    a = np.array(image).astype(np.float32)
+    return _clip(a + _rng(rng).normal(0, sigma, a.shape)), label
+\end{lstlisting}
+
+\paragraph{Shot noise.} Poisson photon-counting noise. With $\lambda$ photons,
+the variance scales with the signal, so dark regions are noisier:
+\[ I' = \frac{255}{\lambda}\,\mathrm{Poisson}(\lambda x), \qquad \lambda \in \{60,\,25,\,10\} \]
+Fewer photons means more noise, so the severity ordering is \emph{descending}.
+
+\begin{lstlisting}
+def shot_noise(image, label, photons=25, rng=None):
+    a = np.array(image).astype(np.float32) / 255.0
+    return _clip(_rng(rng).poisson(a * photons) / photons * 255.0), label
+\end{lstlisting}
+
+\paragraph{Impulse noise.} Salt-and-pepper: a fraction $p$ of pixels is forced
+to pure black or pure white with equal probability.
+\[ I'_{ij} = \begin{cases}
+  0 \text{ or } 255 & \text{with probability } p \\
+  I_{ij} & \text{otherwise}
+\end{cases}, \qquad p \in \{0.01,\,0.03,\,0.07\} \]
+
+\begin{lstlisting}
+def impulse_noise(image, label, amount=0.03, rng=None):
+    a = np.array(image).copy(); r = _rng(rng)
+    m = r.random(a.shape[:2]) < amount
+    a[m] = np.where(r.random((int(m.sum()), 1)) < 0.5, 0, 255)
+    return Image.fromarray(a), label
+\end{lstlisting}
+
+\paragraph{Speckle noise.} Multiplicative rather than additive, so bright
+regions are corrupted more:
+\[ I' = \mathrm{clip}\!\left(I + I \odot \mathcal{N}(0,\sigma^2)\right), \qquad \sigma \in \{0.08,\,0.18,\,0.32\} \]
+
+\begin{lstlisting}
+def speckle_noise(image, label, sigma=0.18, rng=None):
+    a = np.array(image).astype(np.float32)
+    return _clip(a + a * _rng(rng).normal(0, sigma, a.shape)), label
+\end{lstlisting}
+
+\subsection{Blur}
+
+\paragraph{Gaussian blur.} Convolution with an isotropic Gaussian of radius $r$:
+\[ I' = I * G_r, \qquad G_r(u,v) \propto \exp\!\left(-\tfrac{u^2+v^2}{2r^2}\right), \qquad r \in \{1.0,\,2.5,\,4.5\} \]
+
+\begin{lstlisting}
+def gaussian_blur(image, label, radius=2.5, rng=None):
+    return image.filter(ImageFilter.GaussianBlur(radius)), label
+\end{lstlisting}
+
+\paragraph{Motion blur.} Camera shake along a random direction $\theta$:
+the image is averaged over $L$ shifted copies sampled along that line,
+\[ I' = \frac{1}{|S|}\sum_{(d_x,d_y)\in S} I[\,\cdot + d_y,\ \cdot + d_x\,], \quad
+   S = \Big\{\big(\lfloor t\cos\theta \rceil, \lfloor t\sin\theta \rceil\big)\Big\}_{t=-\frac{L-1}{2}}^{\frac{L-1}{2}} \]
+with $L \in \{5,\,11,\,19\}$ and $\theta \sim \mathcal{U}(0,\pi)$.
+
+\begin{lstlisting}
+def motion_blur(image, label, length=11, angle=None, rng=None):
+    ang = np.radians(_rng(rng).uniform(0, 180) if angle is None else angle)
+    ts = np.linspace(-(length - 1) / 2, (length - 1) / 2, int(length))
+    offs = sorted({(int(round(t * np.cos(ang))), int(round(t * np.sin(ang)))) for t in ts})
+    return _clip(_average_shifts(np.array(image).astype(np.float32), offs)), label
+\end{lstlisting}
+
+\paragraph{Defocus blur.} A uniform \emph{disk} kernel, which is the correct
+model for a lens out of focus and is visibly different from a Gaussian --- it
+produces hard-edged bokeh rather than a soft falloff:
+\[ S = \{(d_x,d_y) : d_x^2 + d_y^2 \le r^2\}, \qquad r \in \{1.5,\,3.0,\,5.0\} \]
+
+\begin{lstlisting}
+def defocus_blur(image, label, radius=3, rng=None):
+    r = int(np.ceil(radius))
+    offs = [(dx, dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1)
+            if dx * dx + dy * dy <= radius * radius]
+    return _clip(_average_shifts(np.array(image).astype(np.float32), offs)), label
+\end{lstlisting}
+
+\subsection{Digital}
+
+\paragraph{Pixelate.} Downsample by a factor $f$ and upsample back, both with
+nearest neighbour, so the result is blocky rather than smooth.
+$f \in \{0.5,\,0.3,\,0.18\}$.
+
+\begin{lstlisting}
+def pixelate(image, label, factor=0.3, rng=None):
+    w, h = image.size
+    small = image.resize((max(1, int(w * factor)), max(1, int(h * factor))), Image.NEAREST)
+    return small.resize((w, h), Image.NEAREST), label
+\end{lstlisting}
+
+\paragraph{JPEG.} Re-encode at quality $q \in \{40,\,15,\,6\}$. Introduces
+$8\times8$ DCT blocking and ringing around high-contrast edges --- which is
+exactly where puzzle content lives, so this is harsher on grid lines and digits
+than its PSNR suggests.
+
+\begin{lstlisting}
+def jpeg(image, label, quality=15, rng=None):
+    buf = BytesIO(); image.save(buf, format="JPEG", quality=int(quality)); buf.seek(0)
+    return Image.open(buf).convert("RGB"), label
+\end{lstlisting}
+
+\paragraph{Posterize.} Keep only the top $b$ bits per channel, quantising to
+$2^b$ levels. $b \in \{4,\,3,\,2\}$.
+
+\begin{lstlisting}
+def posterize(image, label, bits=3, rng=None):
+    return ImageOps.posterize(image.convert("RGB"), int(bits)), label
+\end{lstlisting}
+
+\paragraph{Elastic.} A smooth random displacement field. Two independent fields
+$d_x, d_y$ are drawn at a coarse grid, upsampled bicubically to full resolution
+and scaled by $\alpha$; the image is then resampled bilinearly at the displaced
+coordinates:
+\[ I'(x,y) = I\big(x + \alpha\,\delta_x(x,y),\; y + \alpha\,\delta_y(x,y)\big), \quad \alpha \in \{4,\,8,\,14\} \]
+This one is included specifically because it attacks \emph{straightness}: a
+warped grid line is still a line, but no longer a straight one, which is the
+cue most of these puzzles rely on.
+
+\begin{lstlisting}
+def elastic(image, label, alpha=8.0, grid=80, rng=None):
+    r = _rng(rng); W, H = image.size
+    gx, gy = max(2, W // grid), max(2, H // grid)
+    def field():
+        f = Image.fromarray(r.uniform(-1, 1, (gy, gx)).astype(np.float32), mode="F")
+        return np.array(f.resize((W, H), Image.BICUBIC)) * alpha
+    dx, dy = field(), field()
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    sx, sy = np.clip(xx + dx, 0, W - 1), np.clip(yy + dy, 0, H - 1)
+    # bilinear for the image ...
+    a = np.array(image).astype(np.float32)
+    x0, y0 = np.floor(sx).astype(int), np.floor(sy).astype(int)
+    x1, y1 = np.minimum(x0 + 1, W - 1), np.minimum(y0 + 1, H - 1)
+    wx, wy = (sx - x0)[..., None], (sy - y0)[..., None]
+    out = (a[y0, x0] * (1 - wx) * (1 - wy) + a[y0, x1] * wx * (1 - wy)
+           + a[y1, x0] * (1 - wx) * wy + a[y1, x1] * wx * wy)
+    # ... but NEAREST for the label, so class and instance ids stay discrete
+    lab = label[np.rint(sy).astype(int), np.rint(sx).astype(int)]
+    return _clip(out), lab
+\end{lstlisting}
+
+\subsection{Geometric}
+
+These move objects, so the label is warped too and every box is recomputed.
+
+\paragraph{Rot180.} An exact half turn. Lossless, and the label is rotated with
+\code{np.rot90} rather than resampled.
+
+\paragraph{Tilt.} A small rotation by $\pm\theta$, $\theta \in \{8°,15°,25°\}$,
+with the canvas expanded so nothing is cropped. The image is resampled
+bicubically, the label nearest-neighbour.
+
+\begin{lstlisting}
+def tilt(image, label, degrees=15, rng=None):
+    d = float(degrees) * (1 if _rng(rng).random() < 0.5 else -1)
+    img = image.rotate(-d, resample=Image.BICUBIC, expand=True, fillcolor=(0, 0, 0))
+    planes = [p.rotate(-d, resample=Image.NEAREST, expand=True, fillcolor=0)
+              for p in _planes(label)]
+    return img, _stack(planes)
+\end{lstlisting}
+
+\paragraph{Perspective.} A keystone warp, as if the board were photographed off
+axis. The four corners are displaced by up to $s$ of the image dimension and the
+$3\times3$ homography $H$ satisfying $\mathbf{u} \sim H\mathbf{x}$ is solved
+exactly as an $8\times8$ linear system. $s \in \{0.06,\,0.12,\,0.20\}$.
+
+\begin{lstlisting}
+def _perspective_coeffs(src, dst):
+    A, b = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.append(u)
+        A.append([0, 0, 0, x, y, 1, -v * x, -v * y]); b.append(v)
+    return np.linalg.solve(np.array(A, float), np.array(b, float)).tolist()
+\end{lstlisting}
+
+\paragraph{Flip\_v.} A vertical mirror.
+
+\paragraph{Orientation safety.}
+Two puzzles have answers that \emph{depend} on orientation, so an unsafe
+transform would silently change the ground truth rather than merely degrade the
+image. Those requests are substituted with the nearest safe transform, and the
+substitution is recorded in the annotation --- it is never silent.
+
+\begin{lstlisting}[caption={\pth{perturbations/apply.py}. Aquarium water falls
+downward, so it may not be flipped vertically or rotated; nl-navigation answers
+use compass directions, so it may not be reoriented at all.}]
+SUBSTITUTE = {
+    "aquarium":     {"rot180": "flip_h", "flip_v": "flip_h", "tilt": "perspective"},
+    "nlnavigation": {"rot180": "perspective", "flip_v": "perspective",
+                     "tilt": "perspective", "flip_h": "perspective"},
+}
+\end{lstlisting}
+
+\subsection{Tone}
+
+\paragraph{Grayscale.} ITU-R 601-2 luma, then back to three channels.
+
+\paragraph{Low contrast.} Blend toward the mean grey:
+$I' = \mu + f\,(I - \mu)$, with $f \in \{0.7,\,0.45,\,0.25\}$.
+
+\paragraph{Vignette.} Radial falloff plus a linear exposure gradient in a random
+direction $\phi$, modelling a photographed printout under uneven light:
+\[ g(x,y) = \big(1 - s\,\rho^2\big)\big(1 + \tfrac{s}{2}\,\gamma\big), \qquad
+   \rho = \frac{1}{\sqrt{2}}\sqrt{\tilde x^2 + \tilde y^2}, \quad
+   \gamma = \tilde x \cos\phi + \tilde y \sin\phi \]
+where $\tilde x, \tilde y$ are coordinates normalised to $[-1,1]$ and
+$s \in \{0.35,\,0.55,\,0.75\}$.
+
+\begin{lstlisting}
+def vignette(image, label, strength=0.55, rng=None):
+    r = _rng(rng); W, H = image.size
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    rad = np.sqrt(((xx - W/2) / (W/2))**2 + ((yy - H/2) / (H/2))**2) / np.sqrt(2)
+    ang = r.uniform(0, 2 * np.pi)
+    grad = ((xx / W - 0.5) * np.cos(ang) + (yy / H - 0.5) * np.sin(ang))
+    gain = (1 - strength * rad ** 2) * (1 + 0.5 * strength * grad)
+    return _clip(np.array(image).astype(np.float32) * gain[..., None]), label
+\end{lstlisting}
+
+This family stands in for the weather corruptions of ImageNet-C, which assume
+outdoor physics (fog, frost, snow) that a rendered grid on paper does not have.
+
+\subsection{Severity table}
+
+The released corpus uses \textbf{moderate} throughout.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Transform} & \textbf{Parameter} & \textbf{mild} & \textbf{moderate} & \textbf{severe} \\
+\midrule
+gaussian\_noise & $\sigma$        & 8    & 18   & 32 \\
+shot\_noise     & photons         & 60   & 25   & 10 \\
+impulse\_noise  & amount          & 0.01 & 0.03 & 0.07 \\
+speckle\_noise  & $\sigma$        & 0.08 & 0.18 & 0.32 \\
+gaussian\_blur  & radius          & 1.0  & 2.5  & 4.5 \\
+motion\_blur    & length          & 5    & 11   & 19 \\
+defocus\_blur   & radius          & 1.5  & 3.0  & 5.0 \\
+pixelate        & factor          & 0.5  & 0.3  & 0.18 \\
+jpeg            & quality         & 40   & 15   & 6 \\
+elastic         & $\alpha$        & 4    & 8    & 14 \\
+posterize       & bits            & 4    & 3    & 2 \\
+tilt            & degrees         & 8    & 15   & 25 \\
+perspective     & strength        & 0.06 & 0.12 & 0.20 \\
+low\_contrast   & factor          & 0.7  & 0.45 & 0.25 \\
+vignette        & strength        & 0.35 & 0.55 & 0.75 \\
+\bottomrule
+\end{tabular}
+\caption{Severity parameters. \code{rot180}, \code{flip\_v} and
+\code{grayscale} take none --- they are exact operations with no magnitude.}
+\label{tab:severity}
+\end{table}
+
+\subsection{Objects that disappear}
+
+A warp can shrink an object below visibility. Rather than leave an annotation
+describing something no longer in the picture, any object whose area falls below
+\code{MIN\_AREA\_PX = 4} is removed from \emph{both} the label and the
+annotation, and its id is recorded in \code{state.perturbation.dropped\_objects}.
+The two can never disagree about what the image contains.

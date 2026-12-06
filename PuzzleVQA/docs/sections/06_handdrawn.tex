@@ -1,0 +1,225 @@
+\section{The hand-drawn renderer}
+\label{sec:handdrawn}
+
+A fifth degradation axis, different in kind from the eighteen pixel transforms:
+the puzzle is \emph{redrawn} rather than corrupted. Nothing is applied to a
+finished image --- the strokes themselves are generated differently.
+
+One engine, \pth{renderers/sketch\_style.py}, serves every puzzle. It owns
+\emph{how} a stroke looks at each skill level; each renderer owns \emph{what}
+the puzzle contains and \emph{where}. There is no per-puzzle sketch file,
+because that would duplicate the skill table and let the levels drift apart
+between puzzles.
+
+\subsection{Design principles}
+
+The module docstring states three, quoted here because they are the contract:
+
+\begin{quote}\small
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Location from ground truth, appearance perturbed --- \emph{VQ-SGen's decoupling}
+\item Points sampled along the intended path, then a cubic Bézier fitted by
+      least squares, splitting where error is large --- \emph{SketchAgent, Eq.~2}
+\item Every ink pixel is stamped into the label array with its object's class
+      and instance, so boxes/masks stay exact.
+\end{itemize}
+\end{quote}
+
+The first is what keeps the annotation valid: the \emph{position} of every
+object still comes from the generator, and only its \emph{appearance} is
+perturbed. A hand-drawn digit is still the digit the state says it is, in the
+cell the state says it occupies.
+
+\paragraph{On the references.} The two citations above are those recorded in the
+source. They should be checked against the papers before publication --- in
+particular the equation number attributed to SketchAgent --- since this document
+reproduces the codebase's own attribution rather than an independent reading.
+
+\subsection{Cubic Bézier fitting}
+
+A stroke begins as a dense polyline $\{p_i\}_{i=1}^{n}$ sampled along the
+intended path and displaced sideways (Section~\ref{sec:noisemodel}). It is then
+replaced by one or more cubic Bézier segments.
+
+A cubic Bézier with control points $P_0..P_3$ is
+\[ B(t) = (1-t)^3 P_0 + 3(1-t)^2 t\,P_1 + 3(1-t)t^2 P_2 + t^3 P_3, \qquad t\in[0,1] \]
+
+Each sample $p_i$ is assigned a parameter $t_i$ by \textbf{chord-length
+parameterisation}, so points are spaced by arc length rather than by index:
+\[ t_i = \frac{\sum_{k<i}\lVert p_{k+1}-p_k\rVert}{\sum_{k}\lVert p_{k+1}-p_k\rVert} \]
+
+Writing $A \in \mathbb{R}^{n\times4}$ for the Bernstein basis evaluated at those
+parameters, the control points are the least-squares solution
+\[ \boxed{\;P^{*} = \arg\min_{P} \lVert A P - B \rVert_2\;} \]
+where $B$ is the matrix of sample points. If the residual exceeds a tolerance,
+\[ \max_i \lVert (AP^*)_i - p_i \rVert > \mathrm{tol} \]
+the polyline is split at its midpoint and each half fitted recursively, to a
+depth of seven. The tolerance is itself skill-dependent, so a sloppier level is
+fitted more loosely and keeps more of its wobble.
+
+\begin{lstlisting}[caption={\pth{renderers/sketch\_style.py} --- the fit. The
+docstring states the objective directly.}]
+def _basis(t: np.ndarray) -> np.ndarray:
+    u = 1.0 - t
+    return np.stack([u ** 3, 3 * u ** 2 * t, 3 * u * t ** 2, t ** 3], axis=1)
+
+def _chord_t(pts: np.ndarray) -> np.ndarray:
+    d = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    return d / d[-1] if d[-1] > 0 else np.linspace(0, 1, len(pts))
+
+def fit_bezier(pts: np.ndarray, tol: float = 1.5, depth: int = 0) -> List[np.ndarray]:
+    """P = argmin_P ||A P - B||; recursive split where max error > tol."""
+    if len(pts) < 4:
+        a, b = pts[0], pts[-1]
+        return [np.array([a, a + (b - a) / 3, a + 2 * (b - a) / 3, b])]
+    A = _basis(_chord_t(pts))
+    P, *_ = np.linalg.lstsq(A, pts, rcond=None)
+    if np.linalg.norm(A @ P - pts, axis=1).max() > tol and len(pts) >= 8 and depth < 7:
+        m = len(pts) // 2
+        return fit_bezier(pts[: m + 1], tol, depth + 1) + fit_bezier(pts[m:], tol, depth + 1)
+    return [P]
+
+def sample_beziers(ctrls: List[np.ndarray], per_seg: int = 20) -> np.ndarray:
+    B = _basis(np.linspace(0, 1, per_seg))
+    return np.vstack([B @ P for P in ctrls])
+\end{lstlisting}
+
+\subsection{The displacement model}
+\label{sec:noisemodel}
+
+A human line is not a straight line plus white noise: it has a slow drift across
+its length \emph{and} a fine tremor. Both are modelled, with separate amplitudes.
+
+Let $P$ be the intended path resampled at $3$~px spacing and $\hat{n}_i$ the
+unit normal at sample $i$. The displaced path is
+\[ P'_i = P_i + \hat{n}_i\Big(\underbrace{w_i}_{\text{slow wobble}} + \underbrace{\epsilon_i}_{\text{fine tremor}}\Big),
+   \qquad \epsilon_i \sim \mathcal{N}(0,\ \texttt{high\_freq}^2) \]
+
+The slow component $w$ is piecewise-linear interpolation between $k$ random
+knots drawn uniformly from $[-a, a]$, with $a = \texttt{low\_freq}$ and
+$k \approx L/40$ for a path of length $L$ --- so longer strokes wander more
+times, not more violently.
+
+\begin{lstlisting}[caption={The two-band noise model and its application.}]
+def _smooth_noise(n, knots, amp, rng):
+    if amp <= 0 or n == 0:
+        return np.zeros(n)
+    k = max(2, knots)
+    return np.interp(np.linspace(0, k - 1, n), np.arange(k), rng.uniform(-amp, amp, k))
+
+def jitter_path(pts, skill, rng, amp=1.0, max_side=None):
+    P = _resample(np.asarray(pts, float), 3.0)
+    tang = np.gradient(P, axis=0)
+    nrm = np.stack([-tang[:, 1], tang[:, 0]], axis=1)
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+    L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum())
+    side = (_smooth_noise(len(P), int(L / 40) + 2, skill.low_freq * amp, rng)
+            + rng.normal(0, skill.high_freq * amp, len(P)))
+    if max_side is not None:
+        side = np.clip(side, -max_side, max_side)          # cap: meaning must survive
+    return sample_beziers(fit_bezier(P + nrm * side[:, None],
+                                     tol=max(0.8, 2.5 * skill.high_freq * amp)))
+\end{lstlisting}
+
+\subsection{Skill levels}
+
+Four levels, named for the \textbf{quality of the drawing} rather than for a
+supposed author. The earlier names (amateur / teenager / toddler) described a
+person; when hand-drawn entries are collected from a competition the author is
+unknown and irrelevant, and what must be comparable is how good the drawing is.
+The $L0..L3$ ordering is unchanged.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Parameter} & \textbf{L0\_professional} & \textbf{L1\_good} & \textbf{L2\_average} & \textbf{L3\_bad} \\
+\midrule
+\code{low\_freq}        & 0.8   & 2.0  & 3.5  & 6.0 \\
+\code{high\_freq}       & 0.5   & 0.9  & 1.4  & 2.2 \\
+\code{bow}              & 0.004 & 0.012& 0.025& 0.050 \\
+\code{overshoot} (px)   & 0.0   & 3.0  & 6.0  & 9.0 \\
+\code{close\_gap}       & 0.00  & 0.02 & 0.05 & 0.09 \\
+\code{width\_jitter}    & 0.05  & 0.12 & 0.22 & 0.35 \\
+\code{redraw\_prob}     & 0.00  & 0.10 & 0.30 & 0.45 \\
+\code{scribbles}        & 0     & 0    & 1    & 3 \\
+\code{placement}        & 0.00  & 0.04 & 0.08 & 0.14 \\
+\code{blob\_irregular}  & 0.03  & 0.07 & 0.12 & 0.20 \\
+\code{glyph\_shear}     & 0.02  & 0.10 & 0.18 & 0.22 \\
+\code{glyph\_rot} (deg) & 1     & 4    & 8    & 10 \\
+\code{glyph\_scale}     & 0.02  & 0.06 & 0.10 & 0.16 \\
+\code{glyph\_amp}       & 0.25  & 0.45 & 0.65 & 0.80 \\
+\bottomrule
+\end{tabular}
+\caption{The skill table from \pth{renderers/sketch\_style.py}. Degradation is
+monotonic in every parameter, so the four levels form an ordered scale rather
+than four unrelated styles.}
+\label{tab:skills}
+\end{table}
+
+\paragraph{What each parameter does.}
+\code{low\_freq} and \code{high\_freq} are the two noise bands above.
+\code{bow} curves an intended-straight line. \code{overshoot} runs a stroke past
+its endpoint, as a hand does when drawing quickly. \code{close\_gap} leaves a
+closed shape slightly open. \code{redraw\_prob} traces a stroke twice.
+\code{scribbles} adds stray marks in empty space --- labelled as \emph{stuff},
+never as a thing, so they cannot be mistaken for puzzle content.
+\code{placement} lets an object's centre drift within its cell. The
+\code{glyph\_*} group shears, rotates and rescales drawn digits and symbols.
+
+\subsection{The legibility gate}
+\label{sec:legibility}
+
+Degrading a drawing is only acceptable while the puzzle it depicts is still the
+same puzzle. Two mechanisms enforce that.
+
+\paragraph{Caps during drawing.} Displacement is clamped (\code{max\_side}),
+placement drift is clamped inside the cell, and structural lines are never
+given gaps. A stroke may wobble; it may not migrate into the next cell.
+
+\paragraph{A rejection check after drawing.} Renderers that can be made
+ambiguous by sloppy drawing expose \code{check\_legibility}, and
+\code{build.py} discards any sample that fails it. Aquarium's checks whether
+hand-drawn region borders still separate the regions they are supposed to:
+
+\begin{lstlisting}[caption={\pth{renderers/aquarium\_renderer.py}. For every
+adjacent cell pair, the segment between their centres must cross border ink
+\emph{iff} the two cells are in different regions. This rejected 97 samples at
+L2 and L3 --- the images would otherwise have carried annotations describing a
+region structure the drawing had merged.}]
+def check_legibility(label, state):
+    n, reg = state["n"], state["regions"]; ox = oy = CELL
+    border = label[:, :, 0] == C_BORDER
+    errs = []
+    def crosses(r0, c0, r1, c1):
+        x0, y0 = ox + (c0 + 0.5) * CELL, oy + (r0 + 0.5) * CELL
+        x1, y1 = ox + (c1 + 0.5) * CELL, oy + (r1 + 0.5) * CELL
+        for t in np.linspace(0, 1, 2 * CELL):
+            if border[int(round(y0 + t * (y1 - y0))), int(round(x0 + t * (x1 - x0)))]:
+                return True
+        return False
+    for r in range(n):
+        for c in range(n):
+            for r1, c1 in ((r, c + 1), (r + 1, c)):
+                if r1 < n and c1 < n:
+                    differ = reg[r][c] != reg[r1][c1]
+                    if crosses(r, c, r1, c1) != differ:
+                        errs.append(f"cells ({r},{c})-({r1},{c1}) "
+                                    f"{'merged' if differ else 'split'} by drawing")
+    return errs
+\end{lstlisting}
+
+\paragraph{What the gate does not check.}
+It verifies that \emph{structure} survives --- that regions remain separated,
+that objects stay in their cells. It does \textbf{not} verify that a human can
+read a drawn digit. Whether \code{L3\_bad} is legible to a person is an open
+question that only a human study can answer, and it is the main reason a human
+baseline is worth running before publishing numbers on that leaf.
+
+\subsection{Coverage}
+
+Eight of eleven puzzles have a hand-drawn renderer. Nonogram, star battle and
+tango do not; \code{build.py} refuses a sketch style for them rather than
+silently writing a clean image into a \pth{hand\_drawn/} folder, so the absence
+is explicit in the data rather than hidden.

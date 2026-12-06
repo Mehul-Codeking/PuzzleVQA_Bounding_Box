@@ -1,0 +1,160 @@
+\section{Folder structure}
+\label{sec:structure}
+
+\subsection{Top level}
+
+\begin{lstlisting}[language=bash,numbers=none,caption={The dataset root. The two
+halves are independent: no image, board or seed is shared between them.}]
+dataset/
+|-- localization/     bbox + state      90,951 samples   272,853 files   12.17 GB
+|   `-- <11 task directories>
+`-- PVQA/             question answering  8,800 rows       1,822 files      28 MB
+    `-- <11 task directories>
+\end{lstlisting}
+
+\subsection{Inside \pth{localization/}}
+
+\begin{lstlisting}[language=bash,numbers=none,caption={One task expanded. Tasks
+with a hand-drawn renderer have 23 leaves per split; nonogram, star battle and
+tango have 19.}]
+localization/chess/
+|-- train/
+|   |-- clean/                        3,000 samples
+|   |   |-- images/        3,000 .png
+|   |   |-- annotations/   3,000 .json
+|   |   `-- overlays/      3,000 .png
+|   |-- noise/
+|   |   |-- gaussian/  180   |-- impulse/   180
+|   |   |-- shot/      180   `-- speckle/   180
+|   |-- blur/
+|   |   |-- defocus/   180   |-- gaussian/  180
+|   |   `-- motion/    180
+|   |-- digital/
+|   |   |-- elastic/   180   |-- jpeg/      180
+|   |   |-- pixelate/  180   `-- posterize/ 180
+|   |-- geometric/
+|   |   |-- flip_v/    180   |-- rot180/    180
+|   |   |-- perspective/ 180 `-- tilt/      180
+|   |-- tone/
+|   |   |-- grayscale/ 180   |-- vignette/  180
+|   |   `-- low_contrast/ 180
+|   `-- hand_drawn/
+|       |-- L0_professional/ 180   |-- L2_average/ 180
+|       |-- L1_good/         180   `-- L3_bad/     180
+|-- val/     same 23 leaves       450 clean, 36 each
+`-- test/    same 23 leaves        60 clean, 12 each
+\end{lstlisting}
+
+\subsection{Where clean and perturbed samples live}
+
+Clean and corrupted samples are never mixed in one folder. The routing rule,
+implemented in \code{resolve\_subdir()}, is:
+
+\begin{center}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+\textbf{Build flag} & \textbf{Leaf} & \textbf{Meaning} \\
+\midrule
+(none) & \pth{<split>/clean/} & the reference rendering \\
+\code{--perturb motion\_blur} & \pth{<split>/blur/motion/} & one of 18 corruptions \\
+\code{--render-style sketch\_L2} & \pth{<split>/hand\_drawn/L2\_average/} & redrawn by hand-drawn engine \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every leaf carries the same three subfolders, so a consumer can point at any
+leaf and find the same layout:
+
+\begin{center}
+\begin{tabular}{@{}llp{8.0cm}@{}}
+\toprule
+\textbf{Folder} & \textbf{Contents} & \textbf{Purpose} \\
+\midrule
+\pth{images/} & \code{<id>.png} & the rendered puzzle, the model input \\
+\pth{annotations/} & \code{<id>.json} & full state, object list, boxes, areas \\
+\pth{overlays/} & \code{<id>.png} & the same boxes drawn on the image, for
+  human inspection only --- fully redrawable from the annotation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Masks are not present.}
+The build also produces three mask encodings (semantic \code{uint8} = class id,
+instance \code{uint16} = instance id, panoptic RGB = class, instance$\gg$8,
+instance\&255). They are the mechanism by which boxes are computed and by which
+\code{decode\_state} validates a sample, but they are intermediate: once the
+boxes are in the annotation the masks carry no information the annotation lacks
+for a detection task. They have been removed from the released corpus
+($272{,}853$ files, $1.09$~GB). They are regenerable by rebuilding with the same
+seeds, and are required if segmentation rather than detection is wanted.
+
+\subsection{Naming}
+\label{sec:naming}
+
+\begin{center}
+\code{<task>\_<split>\_<variant>\_<index>}
+\end{center}
+
+\begin{lstlisting}[language=bash,numbers=none]
+chess_train_clean_000000.png
+chess_test_blur_motion_010002.png
+chess_val_hand_drawn_L2_average_020005.png
+\end{lstlisting}
+
+\code{<variant>} is the leaf path with \code{/} replaced by \code{\_}, so a name
+is unique across the entire corpus and states where it came from. The six-digit
+index encodes difficulty --- \code{0xxxxx} easy, \code{1xxxxx} medium,
+\code{2xxxxx} hard --- at a block size of $10{,}000$.
+
+\subsection{The pairing invariant}
+\label{sec:pairing}
+
+\textbf{Within one split, the same index in any leaf is the same underlying
+puzzle.} \pth{chess\_test\_clean\_010002} and
+\pth{chess\_test\_blur\_motion\_010002} differ only in rendering. This is what
+makes a clean-versus-corrupted comparison a comparison rather than a confound:
+accuracy drops because the image degraded, not because the puzzle changed.
+
+The invariant holds because both the seed base and the difficulty block depend
+only on the split, and neither is overridable per leaf:
+
+\begin{lstlisting}[caption={\pth{scripts/build.py}. An earlier corpus set these
+per invocation, and the perturbed train/val leaves were built with a different
+base from their own clean split --- so no perturbed sample corresponded to any
+clean one, and the entire robustness axis was measuring nothing.}]
+SPLIT_SEED_BASE = {"train": 1_000_000, "val": 2_000_000, "test": 3_000_000}
+DIFF_BLOCK = 10_000
+\end{lstlisting}
+
+\textbf{Across splits the index means nothing.} The bases are a million apart,
+so train index $000000$ and test index $000000$ are unrelated puzzles. Both
+properties are checked by \pth{scripts/check\_pairing.py}
+(Section~\ref{sec:verification}).
+
+\subsection{Annotation format}
+
+\begin{lstlisting}[caption={An annotation, abridged. \code{state} is the
+generator's output verbatim; \code{objects} is what is visible.}]
+{
+  "puzzle_id": "tango_test_clean_010002",
+  "task": "tango", "width": 432, "height": 432,
+  "state": {
+    "n": 6, "solution": [[...]], "edges": [...],
+    "givens": [{"cell": [0, 3], "value": 1}, ...],
+    "reveal_frac": 0.6, "difficulty": "medium", "seed": 3010002
+  },
+  "objects": [
+    {"id": "o1", "class_id": 3, "class_name": "sun",
+     "bbox": [118, 64, 153, 99], "instance_id": 1,
+     "attrs": {"cell": [0, 1], "symbol": "sun"}, "area_px": 741}
+  ],
+  "classes": [{"class_id": 3, "name": "sun", "is_thing": true,
+               "color": [240, 170, 20]}, ...],
+  "seed": 3010002, "render_style": "clean"
+}
+\end{lstlisting}
+
+\code{bbox} is \code{[x0, y0, x1, y1]} in pixels, origin top-left, \code{x1} and
+\code{y1} exclusive. For a perturbed sample, \code{state.perturbation} records
+which transform was requested, which was actually applied, the severity, and any
+objects dropped because the warp shrank them below four pixels.

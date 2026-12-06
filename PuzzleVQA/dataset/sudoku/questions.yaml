@@ -1,0 +1,127 @@
+# sudoku question templates (9x9 grid; objects: given digits 1-9, nine 3x3 boxes).
+#
+# Five templates, one per question type:
+#   q1 existence (one object)   q2 existence (two objects)   q3 above / below
+#   q4 adjacent                 q5 location (the puzzle's notation)
+#
+# Every top-level key is a template id. `question` holds {slots}.
+#   * independent slots: each slot has its own list (no repeated values); the
+#     questions are EVERY combination, taken in the order the slots appear in the
+#     question  (e.g. color x piece -> white queen, white rook, ..., black pawn).
+#   * slots that must go together (two objects, a cell = row + column): one
+#     `combos` list; each row fills the slots in the order they appear in the question.
+# `questions` is that expansion written out.
+#
+#   options        the answer space
+#   answer_format  exact answer string(s); alternatives separated by " | "
+#                  boxes are <box> x, y, w, h </box>: pixels, (x, y) = top-left corner
+#
+# Rows/columns count from 1, top-to-bottom and left-to-right. A question whose
+# object is not on a given board is answered "No" (existence) or skipped
+# (relation/geometric/notation need the objects present exactly once).
+# "leftmost/topmost X" ties are skipped too.
+
+q1:
+  category: existence
+  level: 1
+  question: "Is there a {digit} in the {box} box?"
+  combos:            # each row = [digit, box]
+    - [1, "top-left"]
+    - [2, "top-right"]
+    - [3, "centre"]
+    - [4, "bottom-left"]
+    - [5, "bottom-right"]
+    - [6, "middle-left"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> | No"
+  questions:
+    - "Is there a 1 in the top-left box?"
+    - "Is there a 2 in the top-right box?"
+    - "Is there a 3 in the centre box?"
+    - "Is there a 4 in the bottom-left box?"
+    - "Is there a 5 in the bottom-right box?"
+    - "Is there a 6 in the middle-left box?"
+
+q2:
+  category: existence
+  level: 2
+  question: "Are there a {digit1} and a {digit2} in the {box} box?"
+  combos:            # each row = [digit1, digit2, box]
+    - [1, 9, "top-left"]
+    - [2, 8, "top-middle"]
+    - [3, 7, "top-right"]
+    - [4, 6, "centre"]
+    - [5, 4, "bottom-left"]
+    - [6, 3, "bottom-right"]
+  options: ["both", "only first", "only second", "neither"]
+  answer_format: "Yes, {first}: <box> x, y, w, h </box>, ... . {second}: <box> x, y, w, h </box>, ... . | No, only the {first} is present: <box> x, y, w, h </box>, ... . | No, only the {second} is present: <box> x, y, w, h </box>, ... . | No."
+  questions:
+    - "Are there a 1 and a 9 in the top-left box?"
+    - "Are there a 2 and an 8 in the top-middle box?"
+    - "Are there a 3 and a 7 in the top-right box?"
+    - "Are there a 4 and a 6 in the centre box?"
+    - "Are there a 5 and a 4 in the bottom-left box?"
+    - "Are there a 6 and a 3 in the bottom-right box?"
+
+q3:
+  category: relation
+  level: 2
+  question: "In the {box} box, is the {digit1} above or below the {digit2}?"
+  combos:            # each row = [box, digit1, digit2]
+    - ["top-left", 1, 5]
+    - ["top-right", 3, 7]
+    - ["middle-left", 4, 8]
+    - ["centre", 5, 9]
+    - ["bottom-middle", 8, 3]
+    - ["bottom-right", 6, 2]
+  options: ["Above", "Below"]
+  answer_format: "Above | Below"
+  questions:
+    - "In the top-left box, is the 1 above or below the 5?"
+    - "In the top-right box, is the 3 above or below the 7?"
+    - "In the middle-left box, is the 4 above or below the 8?"
+    - "In the centre box, is the 5 above or below the 9?"
+    - "In the bottom-middle box, is the 8 above or below the 3?"
+    - "In the bottom-right box, is the 6 above or below the 2?"
+
+q4:
+  category: geometric
+  level: 2
+  question: "In the {box} box, are the {digit1} and the {digit2} in adjacent cells?"
+  combos:            # each row = [box, digit1, digit2]
+    - ["top-left", 1, 2]
+    - ["top-middle", 2, 3]
+    - ["middle-right", 6, 7]
+    - ["centre", 5, 6]
+    - ["bottom-left", 7, 8]
+    - ["bottom-right", 8, 9]
+  options: ["Yes", "No"]
+  answer_format: "Yes, <box> x, y, w, h </box> <box> x, y, w, h </box> | No, <box> x, y, w, h </box> <box> x, y, w, h </box>"
+  questions:
+    - "In the top-left box, are the 1 and the 2 in adjacent cells?"
+    - "In the top-middle box, are the 2 and the 3 in adjacent cells?"
+    - "In the middle-right box, are the 6 and the 7 in adjacent cells?"
+    - "In the centre box, are the 5 and the 6 in adjacent cells?"
+    - "In the bottom-left box, are the 7 and the 8 in adjacent cells?"
+    - "In the bottom-right box, are the 8 and the 9 in adjacent cells?"
+
+q5:
+  category: notation
+  level: 3
+  question: "Is there a {digit} in the {box} box? Give its location in rXcY notation."
+  combos:            # each row = [digit, box]
+    - [9, "top-left"]
+    - [8, "top-right"]
+    - [7, "middle-left"]
+    - [5, "centre"]
+    - [3, "bottom-middle"]
+    - [1, "bottom-right"]
+  options: ["Yes", "No"]
+  answer_format: "Yes, r<row>c<col>. <box> x, y, w, h </box> | No"
+  questions:
+    - "Is there a 9 in the top-left box? Give its location in rXcY notation."
+    - "Is there an 8 in the top-right box? Give its location in rXcY notation."
+    - "Is there a 7 in the middle-left box? Give its location in rXcY notation."
+    - "Is there a 5 in the centre box? Give its location in rXcY notation."
+    - "Is there a 3 in the bottom-middle box? Give its location in rXcY notation."
+    - "Is there a 1 in the bottom-right box? Give its location in rXcY notation."

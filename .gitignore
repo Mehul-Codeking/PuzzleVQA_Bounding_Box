@@ -1,0 +1,28 @@
+# Python virtualenvs (the root one holds Include/ Lib/ Scripts/ pyvenv.cfg)
+/dataset/
+venv/
+.venv/
+
+
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated dataset. data_seg/ is reproducible from generators + renderers +
+# seeds, runs to ~500k files, and would make the repo unusable if committed in
+# full. Paths already tracked in git stay tracked (.gitignore does not untrack);
+# this only stops new bulk output being staged by accident.
+data_seg.zip
+data_seg/
+
+# Transient build output
+qa/
+folds/
+data_verification/
+
+# Editor / OS
+.DS_Store
+._*
+Thumbs.db
+*.swp
